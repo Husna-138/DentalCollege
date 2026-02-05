@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental College | Shaping Future Smiles</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root {
+      --primary: #1E4E8C; /* Medium blue */
+      --light-bg: #f8f9fa;
+    }
+
+    
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d1e3ff !important;
+    }
+
+
+    /* Center the login box perfectly between navbar & footer */
+body {
+  /* background: linear-gradient(135deg, #e0ebff, #f8faff); */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+  /* Section Titles */
+    h2.section-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 30px;
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+ .fixed-img {
+    width: 100%;
+    height: 250px; /* uniform height for all blog images */
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+
+   /* Uniform card image size across all sections */
+  .card-img-top {
+    width: 100%;
+    height: 230px; /* Adjust height as you like (e.g., 220–250px) */
+    object-fit: cover; /* Ensures image scales and crops nicely */
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  /* Optional: maintain consistent card height for neat rows */
+  .card {
+    height: 100%;
+  }
+
+  /* Responsive tweak for small screens */
+  @media (max-width: 768px) {
+    .card-img-top {
+      height: 200px;
+    }
+  }
+
+ /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1E4E8C, #2563EB);
+      color: white;
+      margin-top: 100px;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">PearlDental<span style="color:rgb(245, 239, 239);">College</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage1' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blogs' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'career' %}">Career</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+ <!-- Hero Section -->
+  <section class="py-5 mt-5 text-center bg-white shadow-sm">
+    <div class="container">
+      <h1 class="fw-bold text-primary">College Blogs & Stories</h1>
+      <p class="text-muted">Explore inspiring journeys, research insights, and campus moments at Pearl Dental College</p>
+    </div>
+  </section>
+
+  <!-- Academic Blogs -->
+  <section class="py-5" id="academic">
+    <div class="container">
+      <h2 class="section-title text-center">🎓 Academic Insights</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://emag.medicalexpo.com/wp-content/uploads/sites/9/dent-AI-featured-image-1000x668.jpg" class="card-img-top" alt="AI in Dentistry">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">AI in Dentistry: The Future of Oral Healthcare</h5>
+              <p class="text-muted">Discover how artificial intelligence is transforming diagnostics, prosthetics, and personalized dental care.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://deshbhagatuniversity.in/wp-content/uploads/2024/11/Bachelor-of-dental-surgery.webp" class="card-img-top" alt="Dental Anatomy">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Mastering Dental Anatomy: Tips from Our Professors</h5>
+              <p class="text-muted">Our faculty share practical advice to help students grasp complex structures and improve their understanding.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ December 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Choose BDS">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Why Choose BDS at Pearl Dental College?</h5>
+              <p class="text-muted">Explore what sets our Bachelor of Dental Surgery program apart in quality, mentorship, and opportunities.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Life Blogs -->
+  <section class="py-5 bg-white" id="campus">
+    <div class="container">
+      <h2 class="section-title text-center">🏫 Campus Life & Events</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Orientation">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Orientation Week 2025: Welcoming New Smiles</h5>
+              <p class="text-muted">Freshers’ orientation filled with joy, friendship, and inspiring talks from senior faculty.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://t3.ftcdn.net/jpg/06/38/31/88/360_F_638318847_hLeuqO7aXoQIpIiTHBQp6jojz7pwJYLW.jpg" class="card-img-top" alt="Convocation">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Convocation Day Highlights</h5>
+              <p class="text-muted">A proud day for our graduates as they receive medals and certificates of excellence.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ December 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://mams.co.in/wp-content/uploads/2023/04/dental-camp-10.jpg" class="card-img-top" alt="Dental Camp">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Dental Awareness Camp at Nearby Schools</h5>
+              <p class="text-muted">Our students conducted awareness sessions for kids promoting good oral hygiene habits.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <!-- Research Blogs -->
+<section class="py-5" id="research">
+  <div class="container">
+    <h2 class="section-title text-center">🔬 Research & Innovation</h2>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+          <img src="https://www.taubmaninstitute.org/wp-content/uploads/2025/09/MPhoto-MM_MattisLab25_062-scaled.jpg" class="card-img-top fixed-img" alt="Research 1">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-primary">Research That Matters: Projects by MDS Scholars</h5>
+            <p class="text-muted">Innovative studies in oral health, prosthetics, and dental biomaterials making global impact.</p>
+            <p class="small text-end text-secondary mb-0">🗓️ December 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+          <img src="https://australiandentallabs.com.au/wp-content/uploads/2024/05/smiling-dentist.jpeg" class="card-img-top fixed-img" alt="Research 2">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-primary">Innovations in Dental Biomaterials</h5>
+            <p class="text-muted">Exploring advanced materials and nanotechnology for long-lasting dental restorations and implants.</p>
+            <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+          <img src="https://media.licdn.com/dms/image/v2/D4D12AQEWxyEpXAEskw/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1718779795994?e=2147483647&v=beta&t=TBmPIGoHbm9ZcWFPO0lVJjvZl8LsoXcT6sXh5Onhm0Y" class="card-img-top fixed-img" alt="Research 3">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-primary">AI-Based Oral Disease Detection</h5>
+            <p class="text-muted">Our researchers develop machine learning models for early diagnosis of oral cancers and gum diseases.</p>
+            <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+  <!-- Hospital Updates -->
+  <section class="py-5 bg-white" id="hospital">
+    <div class="container">
+      <h2 class="section-title text-center">🏥 Hospital Updates</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://omsamajdental.com/wp-content/uploads/2024/09/IMG-20240925-WA0104-1024x684.jpg" class="card-img-top" alt="Free Camp">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Free Dental Camp for Rural Communities</h5>
+              <p class="text-muted">Week-long check-up camp offering free consultations and awareness programs in nearby villages.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ November 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Internship">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Clinical Internship Orientation 2025</h5>
+              <p class="text-muted">Final-year students begin rotations in Oral Surgery, Orthodontics, and Pediatric Dentistry.</p>
+              <p class="small text-end text-secondary mb-0">🗓️ December 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+          <img src="https://dgoavhl867cjd.cloudfront.net/0001/ffb1dbe2/resize-crop(w=1027;h=578):sharpen(level=0):output(format=jpeg)/up/dt/2024/09/World-Oral-Health-Day-2025.jpg" class="card-img-top fixed-img" alt="Free Camp">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-primary">Community Dental Health Week 2025</h5>
+            <p class="text-muted">A week-long initiative providing oral hygiene education, screenings, and free treatments for underprivileged families.</p>
+            <p class="small text-end text-secondary mb-0">🗓️ December 2025</p>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </section>
+<!-- Footer -->
+
+
+<footer> 
+    <!-- Divider -->
+    <!-- <hr class="border-light mt-4 mb-3"> -->
+
+    <!-- Bottom Bar -->
+    <div class="text-center small">
+      <p class="mb-0">&copy; <span id="currentYear"></span> Pearl Dental College. All Rights Reserved.</p>
+      <p class="mb-0">Designed with ❤️ by the Web Development Team.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Auto Year Script -->
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const carousel = new bootstrap.Carousel('#heroCarousel', { interval: 4000, ride: 'carousel' });
+</script>
+</body>
+</html>

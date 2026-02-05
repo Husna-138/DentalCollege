@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental College | Shaping Future Smiles</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root {
+      --primary: #1E4E8C; /* Medium blue */
+      --light-bg: #f8f9fa;
+    }
+
+    
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d1e3ff !important;
+    }
+
+
+    /* Center the login box perfectly between navbar & footer */
+body {
+  /* background: linear-gradient(135deg, #e0ebff, #f8faff); */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+ /* Section Headings */
+    .section-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 30px;
+    }
+
+    /* Card Style */
+    .info-card {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .info-icon {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+
+
+ /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1E4E8C, #2563EB);
+      color: white;
+      margin-top: 100px;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">PearlDental<span style="color:rgb(245, 239, 239);">College</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage1' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blogs' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'career' %}">Career</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="py-5 mt-5 text-center bg-white shadow-sm">
+  <div class="container">
+    <h1 class="fw-bold text-primary">Career Opportunities at Pearl Dental College</h1>
+    <p class="text-muted">Explore admissions, career prospects, and placement opportunities for a brighter future in dentistry.</p>
+  </div>
+</section>
+
+<!-- Admissions Section -->
+<section class="py-5" id="admission">
+  <div class="container">
+    <h2 class="section-title text-center">🎓 Admissions & Academic Opportunities</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="info-card p-4 text-center" data-aos="fade-up">
+          <i class="fas fa-user-graduate info-icon"></i>
+          <p class="text-muted">
+            Begin your dental journey with Pearl Dental College’s BDS and MDS programs. 
+            Admissions are based on NEET merit and guided by experienced faculty members.
+          </p>
+          <a href="#" class="btn btn-primary mt-3">Apply for Admission</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Job Opportunities -->
+<section class="py-5 bg-white" id="jobs">
+  <div class="container">
+    <h2 class="section-title text-center">💼 Job Opportunities</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4" data-aos="fade-right">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-tooth info-icon"></i>
+          <h5 class="fw-bold text-primary">Resident Dentist</h5>
+          <p class="text-muted">Assist in clinical procedures, patient care, and community dental programs.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2">Apply Now</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-microscope info-icon"></i>
+          <h5 class="fw-bold text-primary">Research Assistant</h5>
+          <p class="text-muted">Work with our research team in developing innovative solutions in dental biomaterials.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2">Apply Now</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-left">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-chalkboard-teacher info-icon"></i>
+          <h5 class="fw-bold text-primary">Faculty Positions</h5>
+          <p class="text-muted">Join our teaching faculty and inspire the next generation of dental professionals.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2">Apply Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Placement Section -->
+<section class="py-5" id="placement">
+  <div class="container">
+    <h2 class="section-title text-center">🏆 Placements & Career Support</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="info-card p-4 text-center" data-aos="fade-up">
+          <i class="fas fa-briefcase info-icon"></i>
+          <p class="text-muted">
+            Our Placement Cell connects students with top dental hospitals, clinics, and research institutions. 
+            We organize skill workshops, mock interviews, and job fairs to prepare students for success.
+          </p>
+          <a href="#" class="btn btn-primary mt-3">Explore Placement Partners</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Skill Development -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center">🧠 Skill Development & Training</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-laptop-medical info-icon"></i>
+          <h5 class="fw-bold text-primary">Digital Dentistry Training</h5>
+          <p class="text-muted">Hands-on workshops on CAD/CAM, digital impressions, and 3D scanning technology.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-user-nurse info-icon"></i>
+          <h5 class="fw-bold text-primary">Patient Communication Skills</h5>
+          <p class="text-muted">Interactive sessions to improve confidence and patient interaction ethics.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <i class="fas fa-chalkboard info-icon"></i>
+          <h5 class="fw-bold text-primary">Teaching & Academic Skills</h5>
+          <p class="text-muted">Train to become future educators and mentors in the field of dental sciences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Alumni Success -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <h2 class="section-title text-center">🌟 Alumni Success Stories</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=80" class="rounded-circle mb-3" width="100" height="100">
+          <h5 class="fw-bold text-primary">Dr. Anjali Verma</h5>
+          <p class="text-muted">Now a Consultant Prosthodontist at Apollo Hospitals, Chennai.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <img src="https://images.pexels.com/photos/5452268/pexels-photo-5452268.jpeg" class="rounded-circle mb-3" width="100" height="100">
+          <h5 class="fw-bold text-primary">Dr. Ravi Kumar</h5>
+          <p class="text-muted">Founder of SmileCraft Dental Studio, Bangalore.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card p-4 text-center">
+          <img src="https://images.pexels.com/photos/5214995/pexels-photo-5214995.jpeg" class="rounded-circle mb-3" width="100" height="100">
+          <h5 class="fw-bold text-primary">Dr. Neha Patel</h5>
+          <p class="text-muted">Pursuing PhD in Dental Biomaterials at University of Toronto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQs -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center">❓ Career FAQs</h2>
+    <div class="accordion" id="careerFAQ">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What is the admission process for BDS?</button></h2>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#careerFAQ">
+          <div class="accordion-body">Admissions are based on NEET-UG results followed by counseling as per university guidelines.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Does the college offer placement support?</button></h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#careerFAQ">
+          <div class="accordion-body">Yes, our dedicated Placement Cell assists students in securing internships and job opportunities across India.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Footer -->
+
+
+<footer> 
+    <!-- Divider -->
+    <!-- <hr class="border-light mt-4 mb-3"> -->
+
+    <!-- Bottom Bar -->
+    <div class="text-center small">
+      <p class="mb-0">&copy; <span id="currentYear"></span> Pearl Dental College. All Rights Reserved.</p>
+      <p class="mb-0">Designed with ❤️ by the Web Development Team.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Auto Year Script -->
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const carousel = new bootstrap.Carousel('#heroCarousel', { interval: 4000, ride: 'carousel' });
+</script>
+</body>
+</html>

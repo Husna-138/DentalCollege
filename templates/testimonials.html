@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental College | Shaping Future Smiles</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root {
+      --primary: #1E4E8C; /* Medium blue */
+      --light-bg: #f8f9fa;
+    }
+
+    
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d1e3ff !important;
+    }
+
+
+    /* Center the login box perfectly between navbar & footer */
+body {
+  /* background: linear-gradient(135deg, #e0ebff, #f8faff); */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Section */
+    .page-header {
+      background-color: #3869A5;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 56px;
+    }
+    .page-header h1 {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      font-size: 1.1rem;
+    }
+
+#testimonials .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 1rem;
+}
+#testimonials .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+ /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1E4E8C, #2563EB);
+      color: white;
+      margin-top: 100px;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">PearlDental<span style="color:rgb(245, 239, 239);">College</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage1' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blogs' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'career' %}">Career</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-light" id="testimonials">
+  <div class="container" style="margin-top: 100px;">
+    <h2 class="text-center fw-bold text-primary mb-4">What Our Students Say</h2>
+    <p class="text-center text-muted mb-5">Hear from our students about their experiences at Pearl Dental College</p>
+
+    <div class="row g-4">
+      <!-- Testimonial 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 1">
+            <h6 class="fw-bold">Dr. Aisha Khan</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“Pearl Dental College has provided me with excellent clinical exposure and a supportive learning environment.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://images.pexels.com/photos/26886763/pexels-photo-26886763.jpeg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 2">
+            <h6 class="fw-bold">Rahul Mehta</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“The faculty here are approachable and always encourage innovation and research.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://images.pexels.com/photos/8376277/pexels-photo-8376277.jpeg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 3">
+            <h6 class="fw-bold">Sneha Ramesh</h6>
+            <p class="text-warning mb-1">★★★★☆</p>
+            <p class="text-muted small">“The practical sessions are well-structured, and the labs are equipped with modern facilities.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://images.pexels.com/photos/34573451/pexels-photo-34573451.jpeg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 4">
+            <h6 class="fw-bold">Vikram Das</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“An institution that truly shapes dental professionals with compassion and excellence.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 5 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://images.pexels.com/photos/5207104/pexels-photo-5207104.jpeg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 5">
+            <h6 class="fw-bold">Dr. Meera Thomas</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“The college has excellent faculty guidance and a research-driven academic culture.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 6 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://st.depositphotos.com/1011643/1203/i/450/depositphotos_12037243-Handsome-young-male-doctor-portrait-in-hospital.jpg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 6">
+            <h6 class="fw-bold">Aman Verma</h6>
+            <p class="text-warning mb-1">★★★★☆</p>
+            <p class="text-muted small">“A perfect blend of academic excellence and clinical experience.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 7 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://st2.depositphotos.com/1499355/12350/i/450/depositphotos_123508612-stock-photo-female-doctor-wearing-wearing-uniform.jpg" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 7">
+            <h6 class="fw-bold">Riya Sen</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“I am proud to be part of a college that focuses equally on patient care and student growth.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 8 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="https://plus.unsplash.com/premium_photo-1723514536306-26fe5c4adeb7?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWFuJTIwZG9jdG9yfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000" class="rounded-circle mb-3" width="80" height="80" alt="Doctor 8">
+            <h6 class="fw-bold">Farhan Ali</h6>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted small">“The best decision I made for my dental career. The guidance and infrastructure are top-notch.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+
+
+<footer> 
+    <!-- Divider -->
+    <!-- <hr class="border-light mt-4 mb-3"> -->
+
+    <!-- Bottom Bar -->
+    <div class="text-center small">
+      <p class="mb-0">&copy; <span id="currentYear"></span> Pearl Dental College. All Rights Reserved.</p>
+      <p class="mb-0">Designed with ❤️ by the Web Development Team.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Auto Year Script -->
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const carousel = new bootstrap.Carousel('#heroCarousel', { interval: 4000, ride: 'carousel' });
+</script>
+</body>
+</html>

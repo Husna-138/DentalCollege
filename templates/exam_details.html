@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+ .sidebar {
+  
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+.card {
+    border-radius: 16px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .form-control,
+  .form-select {
+    box-shadow: none;
+    border: 1px solid #ced4da;
+    transition: 0.3s ease;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.25);
+  }
+
+  .btn-primary {
+    background-color: #2563EB;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #1E40AF;
+  }
+
+  /* ✅ Mobile-friendly fix */
+  @media (max-width: 576px) {
+    .main-content {
+      align-items: flex-start !important; /* Prevents cutting off heading */
+      padding-top: 60px !important;
+      padding-bottom: 60px !important;
+      margin-top: 100px;
+    }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+    
+    <div class="container">
+      
+      <a class="navbar-brand fw-bold text-primary ms-3" href="#" >DentalCollege</a>
+
+      <!-- Toggle button -->
+      <button class="toggle-btn d-lg-none me-3" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'admindashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'view_records' %}"><i class="fas fa-address-book me-2"></i>View Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_record' %}"><i class="fas fa-history me-2"></i>Student Record </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'ragging_report' %}"><i class="fa-solid fa-triangle-exclamation me-2"></i>Report Ragging / Misconduct </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hodproffessor_record' %}"><i class="fas fa-user-tie me-2"></i>HOD & Professor</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'college_record' %}"><i class="fas fa-university me-2"></i>College Record</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'promote' %}"><i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Promote</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'course' %}"><i class="fas fa-book me-2"></i>Course</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'exam_details' %}"><i class="fas fa-file-alt me-2"></i>Exam Details </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'performer' %}"><i class="fas fa-user-graduate me-2"></i>Performer</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'certification' %}"><i class="fas fa-certificate me-2"></i>Certification</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'experience_certificate' %}"><i class="fas fa-briefcase me-2"></i>Experience Certificate</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'blacklist' %}"><i class="fas fa-ban me-2"></i>Blacklist</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_update' %}"><i class="fas fa-user-edit me-2"></i>Update Student</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'notice_board' %}"><i class="fas fa-bullhorn me-2"></i>Notice Board</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'lab_equipment' %}"><i class="fas fa-microscope me-2"></i>Lab Equipment</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'wastemanagement_report' %}"><i class="fas fa-recycle me-2"></i>Waste Management</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'events' %}"><i class="fas fa-bullhorn me-2"></i>Events</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_dutyallocation' %}"><i class="fas fa-tasks me-2"></i>Duty Allocation</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_leaveapproval' %}"><i class="fas fa-clipboard-list"></i>Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'fees_fine' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees & Fine</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_salaryhistory' %}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Salary History</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'event_approval' %}"><i class="fas fa-calendar-check me-2"></i>Event Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hiring_staff' %}"><i class="fa-solid fa-user-plus me-2"></i>Hire Staff</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staffandstudents_instructions' %}"><i class="fas fa-clipboard-check me-2"></i>Guidelines</a>
+      </li>
+      
+        
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>
+    
+  </div>
+
+<!-- Upload Exam Details Form -->
+<div class="main-content py-5" style="display: flex; align-items: center; justify-content: center; margin-top: 80px;">
+  <div class="container" style="max-width: 500px;">
+    <h3 class="text-primary mb-4 fw-bold text-center">Upload Exam Details</h3>
+
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-4">
+        <form id="examForm">
+          <!-- Exam Name -->
+          <div class="mb-3">
+            <label for="exam_name" class="form-label fw-semibold">Exam Name</label>
+            <input type="text" class="form-control rounded-pill" id="exam_name" placeholder="Enter Exam Name" required>
+          </div>
+
+          <!-- Exam Description -->
+          <div class="mb-3">
+            <label for="exam_description" class="form-label fw-semibold">Exam Description</label>
+            <textarea class="form-control rounded" id="exam_description" rows="3" placeholder="Enter exam description"></textarea>
+          </div>
+
+          <div class="row g-3">
+            <!-- Target Year -->
+            <div class="col-12 col-md-6">
+              <label for="target_year" class="form-label fw-semibold">For Year/Batch</label>
+              <select class="form-select rounded-pill" id="target_year" required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+
+            <!-- Exam Date -->
+            <div class="col-12 col-md-6">
+              <label for="exam_date" class="form-label fw-semibold">Exam Date</label>
+              <input type="date" class="form-control rounded-pill" id="exam_date" required>
+            </div>
+          </div>
+
+          <!-- Notify Students -->
+          <div class="form-check my-3">
+            <input class="form-check-input" type="checkbox" id="notify_students">
+            <label class="form-check-label" for="notify_students">
+              Notify students via notification bell
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+              <i class="fas fa-upload me-2"></i>Upload Exam Details
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  
+<br><br>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+<!-- JS to simulate notifications -->
+<script>
+  const examForm = document.getElementById('examForm');
+
+  examForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const examName = document.getElementById('exam_name').value;
+    const examDateRaw = document.getElementById('exam_date').value;
+    const targetYear = document.getElementById('target_year').value;
+    const extraMessage = document.getElementById('exam_description').value.trim();
+    const notify = document.getElementById('notify_students').checked;
+
+    // Format date in readable format
+    const examDate = new Date(examDateRaw).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    if(notify) {
+      // Build the notification message
+      let message = `Dear Students,\n\n`;
+      message += `This is to notify you that "${examName}" for ${targetYear} Year will be conducted on ${examDate}. This is an official notification from the University.\n\n`;
+      if(extraMessage) {
+        message += `Additional Instructions & Tips: ${extraMessage}\n\n`;
+      }
+      message += `Preparation Tip: Revise all important chapters and practice previous questions.\n`;
+      message += `Good Luck! All the best for your exams.`;
+
+      // Show notification in an alert box
+      alert(message);
+    }
+
+    examForm.reset();
+  });
+</script>
+
+
+
+
+
+  
+</body>
+</html>
+

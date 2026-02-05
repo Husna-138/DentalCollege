@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* Center whole content */
+.records-container {
+  max-width: 900px;
+  margin: 120px auto 50px auto;
+}
+
+/* Center dropdown */
+.year-dropdown {
+  width: 200px;
+  border-radius: 8px;
+}
+
+/* Card-style tables */
+.record-section {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.table thead {
+  background: #2563EB;
+  color: #fff;
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+  .year-dropdown {
+    width: 100%;
+  }
+}
+
+
+
+.sidebar {
+ 
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+    
+    <div class="container">
+      
+      <a class="navbar-brand fw-bold text-primary ms-3" href="#">DentalCollege</a>
+
+      <!-- Toggle button -->
+      <button class="toggle-btn d-lg-none me-3" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'admindashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'view_records' %}"><i class="fas fa-address-book me-2"></i>View Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_record' %}"><i class="fas fa-history me-2"></i>Student Record </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'ragging_report' %}"><i class="fas fa-triangle-exclamation me-2"></i>Report Ragging / Misconduct </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hodproffessor_record' %}"><i class="fas fa-user-tie me-2"></i>HOD & Professor</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'college_record' %}"><i class="fas fa-university me-2"></i>College Record</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'promote' %}"><i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Promote</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'course' %}"><i class="fas fa-book me-2"></i>Course</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'exam_details' %}"><i class="fas fa-file-alt me-2"></i>Exam Details </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'performer' %}"><i class="fas fa-user-graduate me-2"></i>Performer</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'certification' %}"><i class="fas fa-certificate me-2"></i>Certification</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'experience_certificate' %}"><i class="fas fa-briefcase me-2"></i>Experience Certificate</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'blacklist' %}"><i class="fas fa-ban me-2"></i>Blacklist</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_update' %}"><i class="fas fa-user-edit me-2"></i>Update Student</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'notice_board' %}"><i class="fas fa-bullhorn me-2"></i>Notice Board</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'lab_equipment' %}"><i class="fas fa-microscope me-2"></i>Lab Equipment</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'wastemanagement_report' %}"><i class="fas fa-recycle me-2"></i>Waste Management</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'events' %}"><i class="fas fa-bullhorn me-2"></i>Events</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_dutyallocation' %}"><i class="fas fa-tasks me-2"></i>Duty Allocation</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_leaveapproval' %}"><i class="fas fa-clipboard-list"></i>Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'fees_fine' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees & Fine</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_salaryhistory' %}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Salary History</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'event_approval' %}"><i class="fas fa-calendar-check me-2"></i>Event Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hiring_staff' %}"><i class="fa-solid fa-user-plus me-2"></i>Hire Staff</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staffandstudents_instructions' %}"><i class="fas fa-clipboard-check me-2"></i>Guidelines</a>
+      </li>
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>
+    
+  </div>
+
+
+    <div class="container records-container" style="margin-top: 150px;">
+
+  <!-- Year Dropdown -->
+<div class="d-flex flex-column align-items-center mb-4">
+    <label for="yearSelect" class="fw-semibold mb-2 text-primary">Select Year</label>
+    <select id="yearSelect" class="form-select text-center year-dropdown">
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+    </select>
+</div>
+
+
+  <!-- HOD TABLE -->
+  <div class="record-section mb-4">
+      <h5 class="fw-bold text-primary text-center"><i class="fas fa-user-tie me-2"></i>HOD Records</h5>
+      <div class="table-responsive text-center">
+          <table class="table table-bordered align-middle" id="hodTable">
+              <thead>
+                  <tr>
+                      <th>Name</th>
+                      <th>ID</th>
+                      <th>Age</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Address</th>
+                      <th>Joining Date</th>
+                  </tr>
+              </thead>
+              <tbody></tbody>
+          </table>
+      </div>
+  </div>
+
+  <!-- PROFESSOR TABLE -->
+  <div class="record-section mb-4">
+      <h5 class="fw-bold text-primary text-center"><i class="fas fa-chalkboard-teacher me-2"></i>Professor Records</h5>
+      <div class="table-responsive text-center">
+          <table class="table table-bordered align-middle" id="profTable">
+              <thead>
+                  <tr>
+                      <th>Name</th>
+                      <th>ID</th>
+                      <th>Age</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Address</th>
+                      <th>Joining Date</th>
+                  </tr>
+              </thead>
+              <tbody></tbody>
+          </table>
+      </div>
+  </div>
+
+  <!-- STUDENT TABLE -->
+  <div class="record-section mb-4">
+      <h5 class="fw-bold text-primary text-center"><i class="fas fa-users me-2"></i>Student Records</h5>
+      <div class="table-responsive text-center">
+          <table class="table table-bordered align-middle" id="studentTable">
+              <thead>
+                  <tr>
+                      <th>Name</th>
+                      <th>ID</th>
+                      <th>Age</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Address</th>
+                      <th>Joining Date</th>
+                  </tr>
+              </thead>
+              <tbody></tbody>
+          </table>
+      </div>
+  </div>
+
+</div>
+
+
+<br><br>
+
+  
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+<script>
+const data = {
+  "1st Year": {
+    hod: [{name:"Dr. Adil", id:"H101", age:50, email:"adil@college.com", phone:"9876543210", address:"Campus A", date:"2022-06-10"},
+        {name:"Dr. Noor", id:"H103", age:48, email:"noor@college.com", phone:"9123451200", address:"Main Block", date:"2022-03-01"},
+        {name:"Dr. Sana", id:"H104", age:45, email:"sana@college.com", phone:"9001112223", address:"Admin Hall", date:"2022-04-05"},
+        {name:"Dr. Imran", id:"H105", age:53, email:"imran@college.com", phone:"8802233400", address:"Block C", date:"2022-04-22"},
+    ],
+    professors: [
+      {name:"Prof. Sameer", id:"P201", age:44, email:"sam@college.com", phone:"9876501234", address:"Block B", date:"2022-08-12"},
+      {name:"Prof. Lina", id:"P202", age:40, email:"lina@college.com", phone:"9123456780", address:"Block A", date:"2022-05-01"},
+      {name:"Prof. Yash", id:"P203", age:39, email:"yash@college.com", phone:"9123001200", address:"Block B", date:"2022-02-08"},
+      
+    ],
+    students: [
+      {name:"Rahul Kumar", id:"S301", age:20, email:"rahul@college.com", phone:"9800001111", address:"Hostel 1", date:"2022-07-01"},
+      {name:"Priya Sharma", id:"S302", age:19, email:"priya@college.com", phone:"9901112222", address:"Hostel 2", date:"2022-07-01"},
+      {name:"Ajay", id:"S304", age:19, email:"ajay@college.com", phone:"90098675411", address:"Hostel 1", date:"2022-06-01"},
+      {name:"Rahul R S", id:"S306", age:20, email:"rahul@college.com", phone:"9986766768", address:"Hostel 2", date:"2022-06-03"},
+      {name:"Meera", id:"S308", age:18, email:"meera@college.com", phone:"98756565468", address:"Hostel 3", date:"2022-06-05"},
+      {name:"Arun", id:"S309", age:18, email:"arun@college.com", phone:"9001114444", address:"Hostel 1", date:"2022-06-07"},
+      {name:"Miya", id:"S3010", age:20, email:"miya@college.com", phone:"9001115555", address:"Hostel 2", date:"2022-06-10"},
+    ]
+  },
+
+  "2nd Year": {
+    hod: [{name:"Dr. Adil", id:"H101", age:50, email:"adil@college.com", phone:"9876543210", address:"Campus A", date:"2022-06-10"},
+        {name:"Dr. Sana", id:"H104", age:45, email:"sana@college.com", phone:"9001112223", address:"Admin Hall", date:"2022-04-05"},
+        {name:"Dr. Imran", id:"H105", age:53, email:"imran@college.com", phone:"8802233400", address:"Block C", date:"2022-04-22"},
+    ],
+    professors: [
+      {name:"Prof. Sameer", id:"P201", age:44, email:"sam@college.com", phone:"9876501234", address:"Block B", date:"2022-08-12"},
+      {name:"Prof. Lina", id:"P202", age:40, email:"lina@college.com", phone:"9123456780", address:"Block A", date:"2022-05-01"},
+      {name:"Prof. Yash", id:"P203", age:39, email:"yash@college.com", phone:"9123001200", address:"Block B", date:"2022-02-08"},
+      
+    ],
+    students: [
+      {name:"Arjun Singh", id:"S303", age:20, email:"arjun@college.com", phone:"9001112223", address:"Hostel 3", date:"2022-06-05"},
+      {name:"Sneha Patel", id:"S3011", age:20, email:"sneha@college.com", phone:"9001112245", address:"Hostel 4", date:"2022-06-05"},
+      {name:"Rahul N S", id:"S3012", age:20, email:"rahulns@college.com", phone:"9875655657", address:"Hostel 1", date:"2022-07-19"},
+      {name:"Priya John", id:"S3013", age:19, email:"priyajohn@college.com", phone:"9967646678", address:"Hostel 2", date:"2022-09-01"},
+      {name:"Ankit Verma", id:"S401", age:21, email:"ankit@college.com", phone:"9022331100", address:"Hostel 3", date:"2022-06-10"},
+      {name:"Fatima Noor", id:"S402", age:20, email:"fatima@college.com", phone:"9022441166", address:"Hostel 1", date:"2022-06-10"},
+      {name:"Arav Gupta", id:"S3019", age:20, email:"arav@college.com", phone:"9812233445", address:"Hostel 3", date:"2022-07-02"},
+    ]
+  },
+
+  "3rd Year": {
+    hod: [{name:"Dr. Adil", id:"H101", age:50, email:"adil@college.com", phone:"9876543210", address:"Campus A", date:"2022-06-10"},
+         {name:"Dr. Noor", id:"H103", age:48, email:"noor@college.com", phone:"9123451200", address:"Main Block", date:"2022-03-01"},
+        {name:"Dr. Sana", id:"H104", age:45, email:"sana@college.com", phone:"9001112223", address:"Admin Hall", date:"2022-04-05"},
+
+    ],
+    professors: [
+      {name:"Prof. Sameer", id:"P201", age:44, email:"sam@college.com", phone:"9876501234", address:"Block B", date:"2022-08-12"},
+      {name:"Prof. Lina", id:"P202", age:40, email:"lina@college.com", phone:"9123456780", address:"Block A", date:"2022-05-01"},
+      {name:"Prof. Yash", id:"P203", age:39, email:"yash@college.com", phone:"9123001200", address:"Block B", date:"2022-02-08"},
+      {name:"Prof. Rida", id:"P204", age:37, email:"rida@college.com", phone:"8802200900", address:"Block C", date:"2022-02-22"},
+      
+    ],
+    students: [
+      {name:"Manoj Das", id:"S501", age:21, email:"manoj@college.com", phone:"9012223344", address:"Hostel 5", date:"2022-05-20"},
+      {name:"Aisha Khan", id:"S502", age:22, email:"aisha@college.com", phone:"9012223345", address:"Hostel 6", date:"2022-05-20"},
+      {name:"Harish Kumar", id:"S314", age:20, email:"harish@college.com", phone:"9898989898", address:"Hostel 3", date:"2022-07-09"},
+      {name:"Neha Jain", id:"S315", age:18, email:"neha@college.com", phone:"9090909090", address:"Hostel 1", date:"2022-07-10"},
+      {name:"Siddharth Das", id:"S317", age:19, email:"sid@college.com", phone:"9797979797", address:"Hostel 8", date:"2022-07-11"},
+      {name:"Aditi Rao", id:"S320", age:18, email:"aditi@college.com", phone:"9988776655", address:"Hostel 2", date:"2022-07-12"},
+      {name:"Vikas Singh", id:"S321", age:19, email:"vikas@college.com", phone:"8877665544", address:"Hostel 4", date:"2022-07-13"},
+      {name:"Riya Verma", id:"S322", age:18, email:"riya@college.com", phone:"7766554433", address:"Hostel 5", date:"2022-07-14"}
+    ]
+  },
+
+  "4th Year": {
+    hod: [{name:"Dr. Adil", id:"H101", age:50, email:"adil@college.com", phone:"9876543210", address:"Campus A", date:"2022-06-10"},
+         {name:"Dr. Varun", id:"H201", age:51, email:"varun@college.com", phone:"9900001111", address:"Campus A", date:"2022-01-12"},
+         {name:"Dr. Sneha", id:"H202", age:49, email:"sneha@college.com", phone:"9900022233", address:"Main Building", date:"2022-02-14"},
+    ],
+    professors: [
+      {name:"Prof. Sameer", id:"P201", age:44, email:"sam@college.com", phone:"9876501234", address:"Block B", date:"2022-08-12"},
+      {name:"Prof. Lina", id:"P202", age:40, email:"lina@college.com", phone:"9123456780", address:"Block A", date:"2022-05-01"},
+      {name:"Prof. Yash", id:"P203", age:39, email:"yash@college.com", phone:"9123001200", address:"Block B", date:"2022-02-08"},
+      {name:"Prof. Rida", id:"P204", age:37, email:"rida@college.com", phone:"8802200900", address:"Block C", date:"2022-02-22"},
+      {name:"Prof. Tanveer", id:"P205", age:45, email:"tanveer@college.com", phone:"9901145678", address:"Block D", date:"2022-03-01"},
+    ],
+    students: [
+      {name:"Nithin Raj", id:"S325", age:22, email:"nithin@college.com", phone:"9911112233", address:"Hostel 7", date:"2022-04-05"},
+      {name:"Divya Menon", id:"S326", age:23, email:"divya@college.com", phone:"9911112244", address:"Hostel 8", date:"2022-04-05"},
+      {name:"Muskan Sharma", id:"S327", age:20, email:"muskan@college.com", phone:"9400112233", address:"Hostel 1", date:"2022-06-12"},
+      {name:"Vijay Kumar", id:"S328", age:21, email:"vijay@college.com", phone:"9300112233", address:"Hostel 3", date:"2022-06-13"},
+      {name:"Ayesha Siddiqui", id:"S329", age:20, email:"ayesha@college.com", phone:"9200112233", address:"Hostel 2", date:"2022-06-14"},
+      {name:"Ramesh Y", id:"S330", age:21, email:"ramesh@college.com", phone:"9100112233", address:"Hostel 6", date:"2022-06-15"},
+      {name:"Tanya Verma", id:"S331", age:20, email:"tanya@college.com", phone:"9000112233", address:"Hostel 5", date:"2022-06-16"},
+      {name:"Kiran Kumar", id:"S332", age:21, email:"kiran@college.com", phone:"8900112233", address:"Hostel 7", date:"2022-06-17"}
+    ]
+  }
+};
+
+function fillTable(tableId, records) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  tbody.innerHTML = "";
+
+  if (records.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-muted">No Records Found</td></tr>`;
+    return;
+  }
+
+  records.forEach(r => {
+    tbody.innerHTML += `<tr>
+      <td>${r.name}</td>
+      <td>${r.id}</td>
+      <td>${r.age}</td>
+      <td>${r.email}</td>
+      <td>${r.phone}</td>
+      <td>${r.address}</td>
+      <td>${r.date}</td>
+    </tr>`;
+  });
+}
+
+function updateTables() {
+  const year = document.getElementById("yearSelect").value;
+  const yearData = data[year];
+  fillTable("hodTable", yearData.hod);
+  fillTable("profTable", yearData.professors);
+  fillTable("studentTable", yearData.students);
+}
+
+updateTables();
+document.getElementById("yearSelect").addEventListener("change", updateTables);
+</script>
+
+
+
+
+  
+</body>
+</html>
+

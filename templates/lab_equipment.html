@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.equipment-table thead {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB);
+  color: white;
+  font-weight: 600;
+}
+
+.equipment-table tbody tr:hover {
+  background-color: #f3f6ff;
+  transition: 0.3s;
+}
+
+.badge {
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important;
+    padding: 15px;
+  }
+  .equipment-table th, .equipment-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .badge {
+    padding: 6px 10px !important;
+    font-size: 12px;
+  }
+}
+
+.equipment-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid #dce6f7;
+    transition: 0.3s;
+  }
+
+  .equipment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .sidebar {
+  
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .table th, .table td {
+    vertical-align: middle;
+  }
+
+  /* Responsive layout */
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0 !important;
+      padding: 20px 10px !important;
+      margin-top: 150px;
+      align-items: flex-start !important;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+    }
+
+    .table thead {
+      font-size: 0.9rem;
+    }
+
+    .table tbody {
+      font-size: 0.85rem;
+    }
+  }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+    
+    <div class="container">
+      
+      <a class="navbar-brand fw-bold text-primary ms-3" href="#" >DentalCollege</a>
+
+      <!-- Toggle button -->
+      <button class="toggle-btn d-lg-none me-3" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'admindashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'view_records' %}"><i class="fas fa-address-book me-2"></i>View Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_record' %}"><i class="fas fa-history me-2"></i>Student Record </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'ragging_report' %}"><i class="fa-solid fa-triangle-exclamation me-2"></i>Report Ragging / Misconduct </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hodproffessor_record' %}"><i class="fas fa-user-tie me-2"></i>HOD & Professor</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'college_record' %}"><i class="fas fa-university me-2"></i>College Record</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'promote' %}"><i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Promote</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'course' %}"><i class="fas fa-book me-2"></i>Course</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'exam_details' %}"><i class="fas fa-file-alt me-2"></i>Exam Details </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'performer' %}"><i class="fas fa-user-graduate me-2"></i>Performer</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'certification' %}"><i class="fas fa-certificate me-2"></i>Certification</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'experience_certificate' %}"><i class="fas fa-briefcase me-2"></i>Experience Certificate</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'blacklist' %}"><i class="fas fa-ban me-2"></i>Blacklist</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_update' %}"><i class="fas fa-user-edit me-2"></i>Update Student</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'notice_board' %}"><i class="fas fa-bullhorn me-2"></i>Notice Board</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'lab_equipment' %}"><i class="fas fa-microscope me-2"></i>Lab Equipment</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'wastemanagement_report' %}"><i class="fas fa-recycle me-2"></i>Waste Management</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'events' %}"><i class="fas fa-bullhorn me-2"></i>Events</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_dutyallocation' %}"><i class="fas fa-tasks me-2"></i>Duty Allocation</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_leaveapproval' %}"><i class="fas fa-clipboard-list"></i>Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'fees_fine' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees & Fine</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_salaryhistory' %}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Salary History</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'event_approval' %}"><i class="fas fa-calendar-check me-2"></i>Event Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hiring_staff' %}"><i class="fa-solid fa-user-plus me-2"></i>Hire Staff</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staffandstudents_instructions' %}"><i class="fas fa-clipboard-check me-2"></i>Guidelines</a>
+      </li>
+        <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>
+    
+  </div>
+
+
+<!-- Lab Equipment Record -->
+<div class="main-content d-flex align-items-center justify-content-center" style="margin-top: 150px;">
+  <div class="container" style="max-width: 900px;">
+
+    <h3 class="text-center fw-bold mb-4" style="color: #1E3A8A;">Lab Equipment Record</h3>
+
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="background: #fff;">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center mb-0">
+          <thead class="text-white" style="background: linear-gradient(90deg, #1E3A8A, #2563EB); font-size: 1.05rem;">
+            <tr>
+              <th>#</th>
+              <th>Equipment Name</th>
+              <th>Total Stock</th>
+              <th>Damaged</th>
+              <th>New Items</th>
+            </tr>
+          </thead>
+          <tbody style="font-size: 1rem;">
+            <tr>
+              <td>1</td>
+              <td>Dental Handpiece</td>
+              <td><span class="badge bg-primary px-3 py-2">50</span></td>
+              <td><span class="badge bg-danger px-3 py-2">2</span></td>
+              <td><span class="badge bg-success px-3 py-2">5</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Digital X-Ray Sensor</td>
+              <td><span class="badge bg-primary px-3 py-2">12</span></td>
+              <td><span class="badge bg-danger px-3 py-2">1</span></td>
+              <td><span class="badge bg-success px-3 py-2">2</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Sterilization Tray</td>
+              <td><span class="badge bg-primary px-3 py-2">35</span></td>
+              <td><span class="badge bg-danger px-3 py-2">0</span></td>
+              <td><span class="badge bg-success px-3 py-2">7</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Impression Trays (Assorted)</td>
+              <td><span class="badge bg-primary px-3 py-2">100</span></td>
+              <td><span class="badge bg-danger px-3 py-2">5</span></td>
+              <td><span class="badge bg-success px-3 py-2">10</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+ 
+<br><br>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+
+
+
+  
+</body>
+</html>
+

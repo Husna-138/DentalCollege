@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+
+
+.sidebar {
+ 
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+.form-container {
+      max-width: 720px;
+      margin: 100px auto 50px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #2563EB, #1E3A8A);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .form-label {
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #1E3A8A;
+    }
+
+   
+
+
+  </style>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary ms-3" href="#">DentalCollege</a>
+
+    <!-- Toggle button for mobile sidebar (mobile only) -->
+    <button class="toggle-btn d-lg-none ms-3 me-3" id="toggleSidebar" style="font-size:1.2rem; padding:0.4rem 0.6rem;">
+      <i class="fas fa-bars"></i>
+    </button>
+    <!-- Right side icons (always visible) -->
+    <div class="d-flex align-items-center ms-auto position-relative" style="gap: 1rem;">
+      <!-- Notification Bell -->
+      <div class="nav-item dropdown position-relative">
+        <a href="#" id="navbarNotificationDropdown" class="nav-link position-relative" style="font-size:1.2rem;">
+          <i class="fas fa-bell"></i>
+          <span id="navbarNotificationCount" class="badge bg-danger rounded-pill position-absolute" 
+                style="top:0; right:0; font-size:0.7rem;">3</span>
+        </a>
+    
+    <!-- Notification Panel -->
+    <ul class="list-group position-absolute bg-white shadow p-2" 
+        id="navbarNotificationList" 
+        style="display:none; top:40px; right:0; width: 300px; max-height: 400px; overflow-y:auto; z-index:2000; border-radius:8px;">
+      <!-- Dummy notifications -->
+    </ul>
+  </div>
+
+
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'studentdashboard' %}"><i class="fas fa-user-graduate me-2"></i>Student Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_viewdocument' %}"><i class="fas fa-file-alt me-2"></i>View Documents</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_uploaddocuments' %}"><i class="fas fa-upload me-2"></i>Upload Document</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_uploadassignment' %}"><i class="fas fa-book me-2"></i>Upload Assignment</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_repair' %}"><i class="fas fa-wrench me-2"></i>Repair / Replacement</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_feesstructure' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees Structure</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_paymentreceipt' %}"><i class="fas fa-receipt me-2"></i>Payment Receipt</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_leaverequest' %}"><i class="fas fa-user-check me-2"></i>Student Leave Request</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_raggingcomplaint' %}"><i class="fas fa-exclamation-triangle me-2"></i>Ragging / Complaint</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_performance' %}"><i class="fas fa-chart-line me-2"></i>View Performance</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_doubtclearance' %}"><i class="fas fa-chalkboard-teacher me-2"></i>Doubt Desk</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_library' %}"><i class="fas fa-book me-2"></i>Library</a>
+      </li>
+     
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>
+     
+    
+    
+</div>
+
+
+<div class="container form-container">
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-chalkboard-teacher me-2"></i>Doubt Clearance Form
+    </div>
+    <div class="card-body">
+      <form id="doubtForm">
+
+        <!-- Student Name -->
+        <div class="mb-3">
+          <label for="studentName" class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="studentName" placeholder="Enter your name" required>
+        </div>
+
+        <!-- Student ID -->
+        <div class="mb-3">
+          <label for="studentId" class="form-label">Student ID / Roll No.</label>
+          <input type="text" class="form-control" id="studentId" placeholder="Enter your student ID" required>
+        </div>
+
+        <!-- Select Year -->
+        <div class="mb-3">
+          <label for="year" class="form-label">Year</label>
+          <select id="year" class="form-select" required>
+            <option value="" disabled selected>Select Year</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+          </select>
+        </div>
+
+        <!-- Select HOD / Professor -->
+        <div class="mb-3">
+          <label for="professor" class="form-label">Send To (Professor / HOD)</label>
+          <select id="professor" class="form-select" required>
+            <option value="" disabled selected>Select</option>
+            <optgroup label="HODs">
+              <option value="hod_anil">Dr. Anil Kumar</option>
+              <option value="hod_meera">Dr. Meera Joshi</option>
+              <option value="hod_kiran">Dr. Kiran Rao</option>
+            </optgroup>
+            <optgroup label="Professors">
+              <option value="prof_rahul">Dr. Rahul Kumar</option>
+              <option value="prof_sneha">Dr. Sneha Reddy</option>
+              <option value="prof_anjali">Dr. Anjali Verma</option>
+              <option value="prof_arjun">Dr. Arjun Patel</option>
+              <option value="prof_divya">Dr. Divya Nair</option>
+              <option value="prof_meera_j">Dr. Meera Joshi</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Subject / Topic -->
+        <div class="mb-3">
+          <label for="subject" class="form-label">Subject / Topic</label>
+          <input type="text" class="form-control" id="subject" placeholder="Enter subject or topic" required>
+        </div>
+
+        <!-- Doubt / Question -->
+        <div class="mb-3">
+          <label for="doubt" class="form-label">Your Doubt / Question</label>
+          <textarea class="form-control" id="doubt" rows="5" placeholder="Write your doubt here..." required></textarea>
+        </div>
+
+        <!-- Attachment -->
+        <div class="mb-3">
+          <label for="attachment" class="form-label">Attach File (Optional)</label>
+          <input type="file" class="form-control" id="attachment">
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary btn-lg fw-bold">
+            <i class="fas fa-paper-plane me-2"></i>Submit
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+  
+<br><br>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+<script>
+  const navbarNotificationLink = document.getElementById('navbarNotificationDropdown');
+  const navbarNotificationList = document.getElementById('navbarNotificationList');
+  const navbarNotificationCount = document.getElementById('navbarNotificationCount');
+
+  // Toggle dropdown on click
+  navbarNotificationLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    navbarNotificationList.style.display = navbarNotificationList.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Function to add a notification
+  function addNavbarNotification(message) {
+    const li = document.createElement('li');
+    li.classList.add('list-group-item', 'border-bottom');
+    li.innerHTML = `<div class="fw-semibold">New Update</div>
+                    <small class="text-muted">${message}</small>`;
+    navbarNotificationList.prepend(li);
+  }
+
+  // Example dummy notifications
+  addNavbarNotification("Exam for 2nd Year scheduled on Nov 15, 2025. Prepare well and good luck!");
+  addNavbarNotification("Student leave request approved for John Doe.");
+  addNavbarNotification("New course materials uploaded for 3rd Year students.");
+
+  // Close notification panel when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!navbarNotificationLink.contains(e.target) && !navbarNotificationList.contains(e.target)) {
+      navbarNotificationList.style.display = 'none';
+    }
+  });
+</script>
+
+<script>
+  // Example: handle form submission (frontend only)
+  document.getElementById("doubtForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Your doubt has been submitted successfully!");
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+
+
+.sidebar {
+  
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+
+ .chart-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+  }
+
+  .chart-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Chart sizing */
+  canvas {
+    width: 100% !important;
+    height: 280px !important;
+  }
+
+  /* Table styling */
+  .table thead {
+    background: #2563EB;
+    color: white;
+  }
+
+  .table-bordered {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Consistent spacing */
+  #chartsSection {
+    margin-top: 20px;
+  }
+
+  @media (max-width: 768px) {
+    canvas {
+      height: 240px !important;
+    }
+  }
+
+.table thead {
+  background: #2563EB;
+  color: white;
+}
+
+.table-bordered {
+  border-radius: 10px;
+  overflow: hidden;
+} 
+
+
+
+
+ 
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary ms-3" href="#">DentalCollege</a>
+
+    <!-- Toggle button for mobile sidebar (mobile only) -->
+    <button class="toggle-btn d-lg-none ms-3 me-3" id="toggleSidebar" style="font-size:1.2rem; padding:0.4rem 0.6rem;">
+      <i class="fas fa-bars"></i>
+    </button>
+    <!-- Right side icons (always visible) -->
+    <div class="d-flex align-items-center ms-auto position-relative" style="gap: 1rem;">
+      <!-- Notification Bell -->
+      <div class="nav-item dropdown position-relative">
+        <a href="#" id="navbarNotificationDropdown" class="nav-link position-relative" style="font-size:1.2rem;">
+          <i class="fas fa-bell"></i>
+          <span id="navbarNotificationCount" class="badge bg-danger rounded-pill position-absolute" 
+                style="top:0; right:0; font-size:0.7rem;">3</span>
+        </a>
+    
+    <!-- Notification Panel -->
+    <ul class="list-group position-absolute bg-white shadow p-2" 
+        id="navbarNotificationList" 
+        style="display:none; top:40px; right:0; width: 300px; max-height: 400px; overflow-y:auto; z-index:2000; border-radius:8px;">
+      <!-- Dummy notifications -->
+    </ul>
+  </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hoddashboard' %}"><i class="fas fa-user-tie me-2"></i>HOD Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_viewattendence' %}"><i class="fas fa-user-check me-2"></i>View Attendance</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_academicuploads' %}"><i class="fas fa-upload me-2"></i>Academic Uploads</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_studentrecords' %}"><i class="fas fa-history me-2"></i>Student Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_professorrecord' %}"><i class="fas fa-user-graduate me-2"></i>Professor Record</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_notification' %}"><i class="fas fa-bell me-2"></i>Notification</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_uploaddetails' %}"><i class="fas fa-upload me-2"></i>Upload Details</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_repair' %}"><i class="fas fa-wrench me-2"></i>Repair / Replacement</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_viewdesignation' %}"><i class="fas fa-id-badge me-2"></i>View Designation</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_blacklist' %}"><i class="fas fa-user-slash me-2"></i>Blacklist</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_professorleave' %}"><i class="fas fa-user-check me-2"></i>Professor Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_assignclass' %}"><i class="fas fa-chalkboard-teacher me-2"></i>Assign Class</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hod_fine' %}"><i class="fas fa-money-bill-wave me-2"></i>Fine</a>
+      </li>
+    
+
+
+      
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>   
+</div>
+
+
+ <!-- Student Academic & Conduct Record -->
+<div class="container" style="margin-top:130px; max-width:1000px;">
+  <h3 class="fw-bold text-primary text-center mb-4">
+    Student Academic & Conduct Record
+  </h3>
+
+  <!-- Filter Section -->
+  <div class="card shadow-sm border-0 p-4 rounded-4 mb-4">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="fw-semibold mb-2">Select Year</label>
+        <select id="yearSelect" class="form-select rounded-3">
+          <option value="" disabled selected>Select Year</option>
+          <option value="1st">1st Year</option>
+          <option value="2nd">2nd Year</option>
+          <option value="3rd">3rd Year</option>
+          <option value="4th">4th Year</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="fw-semibold mb-2">Select Student</label>
+        <select id="studentSelect" class="form-select rounded-3">
+          <option disabled selected>Select Student</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div id="chartsSection" style="display:none;">
+    <div class="row g-4">
+
+      <!-- Academic Grades -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Academic Grades (Subjects)</h6>
+          <canvas id="marksChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Performance</h6>
+          <canvas id="performanceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Discipline -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Discipline</h6>
+          <canvas id="disciplineChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Attitude -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Attitude</h6>
+          <canvas id="attitudeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Attendance</h6>
+          <canvas id="attendanceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Passing Percentage -->
+      <div class="col-12 col-md-6">
+        <div class="chart-card text-center p-3">
+          <h6 class="fw-bold text-secondary mb-3">Passing Percentage (Year)</h6>
+          <canvas id="passingChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Remarks Table -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 mt-4">
+      <h6 class="fw-bold text-secondary text-center mb-3">Action / Remarks History</h6>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Remark / Action</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="actionTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<br><br>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Updated Student List (7 per year)
+const studentsData = {
+  "1st": ["Rahul Kumar", "Aditya Singh", "Mahesh Rao", "Vijay Patel", "Naveen Kumar", "Aravind Raj", "Suresh Reddy"],
+  "2nd": ["Priya Sharma", "Sneha Reddy", "Zoya Khan", "Megha Thakur", "Anu Varma", "Sana Shaikh", "Deepa Joshi"],
+  "3rd": ["Arjun Patel", "Ravi Das", "Farhan Ahmed", "Lokesh Jain", "Vinod Shetty", "Harish Kumar", "Ramesh Naidu"],
+  "4th": ["Meera Joshi", "Anjali Verma", "Kiran Kumar", "Divya Nair", "Sahana Rao", "Neha Kulkarni", "Swathi Sharma"]
+};
+
+// Updated Academic Data (with placeholders for new names)
+const academicData = {
+  "Rahul Kumar": { performance:[78,82,75], discipline:90, attitude:[70,75,80], actions:[{date:"05-03-2024",action:"Class Disturbance", reason:"Talking in Class"}],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [85, 78, 80, 88]
+},
+ },
+  "Aditya Singh": { performance:[70,74,78], discipline:85, attitude:[68,70,72], actions:[], academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [50, 70, 87, 88]
+},
+},
+  "Mahesh Rao": { performance:[65,67,72], discipline:80, attitude:[60,62,65], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [87, 70, 60, 59]
+},
+ },
+  "Vijay Patel": { performance:[80,83,85], discipline:92, attitude:[75,78,80], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [88, 94, 80, 86]
+},
+},
+  "Naveen Kumar": { performance:[74,78,82], discipline:88, attitude:[72,74,76], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [69, 75, 80, 86]
+}, },
+  "Aravind Raj": { performance:[69,72,75], discipline:84, attitude:[66,69,71], actions:[{date:"08-03-2024",action:"Class Disturbance", reason:"Eating Food in Class"}] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [83, 67, 89, 77]
+},},
+  "Suresh Reddy": { performance:[81,85,88], discipline:93, attitude:[80,82,85], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [88, 94, 80, 86]
+},},
+
+  "Priya Sharma": { performance:[88,90,92], discipline:95, attitude:[90,92,93], actions:[{date:"12-03-2024", action:"Late to Class", reason:"Transport Delay"}],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [78, 84, 80, 80]
+}, },
+  "Sneha Reddy": { performance:[78,80,83], discipline:88, attitude:[76,78,80], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [84, 97, 80, 84]
+}, },
+  "Zoya Khan": { performance:[85,87,89], discipline:92, attitude:[84,86,88], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [69, 75, 80, 86]
+}, },
+  "Megha Thakur": { performance:[72,75,78], discipline:82, attitude:[70,72,75], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [88, 94, 80, 86]
+},},
+  "Anu Varma": { performance:[77,79,82], discipline:90, attitude:[78,80,83], actions:[], academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [78, 84, 80, 82]
+},},
+  "Sana Shaikh": { performance:[69,72,74], discipline:76, attitude:[67,69,71], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [87, 94, 82, 99]
+},},
+  "Deepa Joshi": { performance:[91,93,95], discipline:97, attitude:[89,92,93], actions:[{date:"06-07-2024",action:"Class Disturbance", reason:"Playing in Class"}],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [100, 94, 90, 70]
+}, },
+
+  "Arjun Patel": { performance:[65,70,72], discipline:75, attitude:[65,68,70], actions:[{date:"05-11-2024", action:"Class Disturbance", reason:"Talking in Class"}] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [60, 70, 65, 56]
+},},
+  "Ravi Das": { performance:[70,73,78], discipline:80, attitude:[68,71,74], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [60, 70, 65, 70] 
+  }, },
+  "Farhan Ahmed": { performance:[82,85,87], discipline:89, attitude:[80,82,85], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [80, 70, 85, 96] }, },
+  "Lokesh Jain": { performance:[75,78,80], discipline:85, attitude:[70,73,75], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [88, 94, 80, 86]
+}, },
+  "Vinod Shetty": { performance:[68,70,73], discipline:78, attitude:[64,67,69], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [60, 70, 65, 56]
+   }, },
+  "Harish Kumar": { performance:[80,82,85], discipline:90, attitude:[78,80,82], actions:[] ,
+    academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [70, 75, 88, 84]
+}, 
+  },
+  "Ramesh Naidu": { performance:[73,76,79], discipline:83, attitude:[71,73,75], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [100, 74, 85, 99]
+}, },
+
+  "Meera Joshi": { performance:[92,95,97], discipline:98, attitude:[95,97,98], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [69, 75, 80, 86]
+}, },
+  "Anjali Verma": { performance:[88,89,91], discipline:93, attitude:[86,88,89], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [80, 95, 80, 85]
+},  },
+  "Kiran Kumar": { performance:[85,87,88], discipline:91, attitude:[83,85,86], actions:[{date:"05-06-2025",action:"Late to Class", reason:"Transport Delay"}] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [80, 75, 70, 86]
+}, },
+  "Divya Nair": { performance:[79,82,84], discipline:87, attitude:[75,78,80], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [79, 78, 80, 86]
+}, },
+  "Sahana Rao": { performance:[90,92,94], discipline:96, attitude:[88,90,91], actions:[] ,academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [69, 75, 80, 86]
+},},
+  "Neha Kulkarni": { performance:[75,78,80], discipline:82, attitude:[73,75,78], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [70, 75, 80, 86]
+},  },
+  "Swathi Sharma": { performance:[83,86,89], discipline:90, attitude:[81,83,85], actions:[],academics: {
+  subjects: ["Anatomy", "Physiology", "Biochemistry", "Dental Anatomy"],
+  marks: [69, 75, 80, 86]
+}, }
+};
+
+
+const attendanceData = {
+    "Rahul Kumar": [90,85,88], "Aditya Singh":[80,87,82], "Mahesh Rao":[95,90,92], 
+    "Vijay Patel":[85,88,90], "Naveen Kumar":[78,98,75], "Aravind Raj":[79,60,50],
+    "Suresh Reddy":[90,89,93], "Priya Sharma":[95,96,94], "Sneha Reddy":[88,90,85],
+    "Zoya Khan":[92,91,89], "Megha Thakur":[85,87,88], "Anu Varma":[90,88,92],
+    "Sana Shaikh":[87,85,90], "Deepa Joshi":[78,36,78], "Arjun Patel":[80,82,85],
+    "Ravi Das":[78,80,82], "Farhan Ahmed":[88,85,87], "Lokesh Jain":[90,92,88],
+    "Vinod Shetty":[82,84,85], "Harish Kumar":[88,90,92], "Ramesh Naidu":[85,87,90],
+    "Meera Joshi":[92,95,94], "Anjali Verma":[90,88,92], "Kiran Kumar":[85,87,88],
+    "Divya Nair":[88,90,85], "Sahana Rao":[92,94,93], "Neha Kulkarni":[50,60,70],
+    "Swathi Sharma":[90,92,91]
+  };
+
+
+
+
+// ---------------------------
+// Passing Percentage Functions
+// ---------------------------
+function getPassingData(year) {
+    if (!studentsData[year]) return { labels: [], data: [] };
+    const students = studentsData[year];
+    const percentages = students.map(name => {
+        const s = academicData[name];
+        if (!s) return 0;
+        const totalMarks = s.academics.marks.reduce((a,b)=>a+b,0);
+        const maxMarks = s.academics.marks.length * 100;
+        return Math.round((totalMarks/maxMarks)*100);
+    });
+    return { labels: students, data: percentages };
+}
+
+function updatePassingChart(year) {
+    const { labels, data } = getPassingData(year);
+    if (passingChart) passingChart.destroy();
+
+    passingChart = new Chart(document.getElementById("passingChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Passing %",
+                data: data,
+                backgroundColor: "#10B981"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, max: 100, ticks: { stepSize: 10 } }
+            }
+        }
+    });
+}
+
+// ---------------------------
+// Year Dropdown Listener
+// ---------------------------
+document.getElementById("yearSelect").addEventListener("change", function() {
+    const year = this.value;
+    const studSelect = document.getElementById("studentSelect");
+    studSelect.innerHTML = "<option disabled selected>Select Student</option>";
+    if(studentsData[year]) {
+        studentsData[year].forEach(s => {
+            studSelect.innerHTML += `<option value="${s}">${s}</option>`;
+        });
+    }
+
+    // Hide charts until student selected
+    document.getElementById("chartsSection").style.display = "none";
+
+    // ✅ Update Passing Percentage Chart for the selected year
+    updatePassingChart(year);
+});
+
+
+
+// Fill Students Dropdown Based on Year
+document.getElementById("yearSelect").addEventListener("change", function() {
+  const year = this.value;
+  const studSelect = document.getElementById("studentSelect");
+  studSelect.innerHTML = "<option disabled selected>Select Student</option>";
+
+  studentsData[year].forEach(s => {
+    studSelect.innerHTML += `<option value="${s}">${s}</option>`;
+  });
+});
+
+// =====================
+// Chart Variables
+// =====================
+let performanceChart, disciplineChart, attitudeChart, marksChart, attendanceChart,passingChart;
+
+
+
+
+// =====================
+// Update Charts & Table
+// =====================
+function updateStudentData(student) {
+    const s = academicData[student];
+    document.getElementById("chartsSection").style.display = "block";
+
+    // Destroy old charts if they exist
+    if (performanceChart) performanceChart.destroy();
+    if (disciplineChart) disciplineChart.destroy();
+    if (attitudeChart) attitudeChart.destroy();
+    if (marksChart) marksChart.destroy();
+    if (attendanceChart) attendanceChart.destroy();
+
+    // 1️⃣ Performance Chart
+    performanceChart = new Chart(document.getElementById("performanceChart"), {
+        type: "bar",
+        data: {
+            labels: ["Sem 1", "Sem 2", "Sem 3"],
+            datasets: [{
+                label: "Performance",
+                data: s.performance,
+                backgroundColor: "#2563EB"
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // 2️⃣ Discipline Chart
+    disciplineChart = new Chart(document.getElementById("disciplineChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Score", "Remaining"],
+            datasets: [{
+                data: [s.discipline, 100 - s.discipline],
+                backgroundColor: ["#16A34A", "#E5E7EB"]
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // 3️⃣ Attitude Chart
+    attitudeChart = new Chart(document.getElementById("attitudeChart"), {
+        type: "line",
+        data: {
+            labels: ["Term 1", "Term 2", "Term 3"],
+            datasets: [{
+                label: "Attitude",
+                data: s.attitude,
+                borderColor: "#2563EB",
+                borderWidth: 3,
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // 4️⃣ Academic Marks Chart
+    marksChart = new Chart(document.getElementById("marksChart"), {
+        type: "bar",
+        data: {
+            labels: s.academics.subjects,
+            datasets: [{
+                label: "Marks",
+                data: s.academics.marks,
+                backgroundColor: "#1E40AF"
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // 5️⃣ Attendance Chart
+    attendanceChart = new Chart(document.getElementById("attendanceChart"), {
+        type: "line",
+        data: {
+            labels: ["Month 1", "Month 2", "Month 3"],
+            datasets: [{
+                label: "Attendance (%)",
+                data: attendanceData[student] || [80, 85, 90],
+                borderColor: "#F59E0B",
+                backgroundColor: "rgba(245,158,11,0.2)",
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, max: 100, ticks: { stepSize: 10 } }
+            }
+        }
+    });
+
+
+ 
+
+    // 6️⃣ Update Action Table
+    const tbody = document.getElementById("actionTable");
+    tbody.innerHTML = s.actions.length
+        ? s.actions.map(a => `<tr><td>${a.date}</td><td>${a.action}</td><td>${a.reason}</td></tr>`).join("")
+        : `<tr><td colspan="3" class="text-muted">No Actions/Remarks</td></tr>`;
+}
+
+// =====================
+// Dropdown Event Listeners
+// =====================
+
+// Populate Students based on Year
+document.getElementById("yearSelect").addEventListener("change", function () {
+    const year = this.value;
+    const studSelect = document.getElementById("studentSelect");
+    studSelect.innerHTML = "<option disabled selected>Select Student</option>";
+    studentsData[year].forEach(s => {
+        studSelect.innerHTML += `<option value="${s}">${s}</option>`;
+    });
+
+    // Reset charts section
+    document.getElementById("chartsSection").style.display = "none";
+});
+
+// Update charts when student is selected
+document.getElementById("studentSelect").addEventListener("change", function () {
+    updateStudentData(this.value);
+});
+
+
+
+
+
+
+</script>
+
+<script>
+  Chart.defaults.borderColor = "rgba(0,0,0,0.1)";
+  Chart.defaults.color = "#333";
+  Chart.defaults.font.family = "Arial, sans-serif";
+  Chart.defaults.plugins.legend.display = false;
+</script>
+
+
+<script>
+  const navbarNotificationLink = document.getElementById('navbarNotificationDropdown');
+  const navbarNotificationList = document.getElementById('navbarNotificationList');
+  const navbarNotificationCount = document.getElementById('navbarNotificationCount');
+
+  // Toggle dropdown on click
+  navbarNotificationLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    navbarNotificationList.style.display = navbarNotificationList.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Function to add a notification
+  function addNavbarNotification(message) {
+    const li = document.createElement('li');
+    li.classList.add('list-group-item', 'border-bottom');
+    li.innerHTML = `<div class="fw-semibold">New Update</div>
+                    <small class="text-muted">${message}</small>`;
+    navbarNotificationList.prepend(li);
+  }
+
+  // Example dummy notifications
+  addNavbarNotification("Exam for 2nd Year scheduled on Nov 15, 2025. Prepare well and good luck!");
+  addNavbarNotification("Student leave request approved for John Doe.");
+  addNavbarNotification("New course materials uploaded for 3rd Year students.");
+
+  // Close notification panel when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!navbarNotificationLink.contains(e.target) && !navbarNotificationList.contains(e.target)) {
+      navbarNotificationList.style.display = 'none';
+    }
+  });
+</script>
+  
+</body>
+</html>
+

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental College | Shaping Future Smiles</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root {
+      --primary: #1E4E8C; /* Medium blue */
+      --light-bg: #f8f9fa;
+    }
+
+    
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d1e3ff !important;
+    }
+
+
+    /* Center the login box perfectly between navbar & footer */
+body {
+  /* background: linear-gradient(135deg, #e0ebff, #f8faff); */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+ 
+
+ /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1E4E8C, #2563EB);
+      color: white;
+      margin-top: 100px;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+
+     h2.section-title {
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2.section-title::after {
+      content: "";
+      width: 60px;
+      height: 3px;
+      background: var(--gradient);
+      display: block;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+
+    /* Image and layout enhancements */
+    img {
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Facility cards */
+    .facility-card {
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .facility-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Info cards */
+    .info-box {
+      background: #fff;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      padding: 25px;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Leadership images */
+    .leader-img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .leader-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      h2.section-title::after {
+        width: 40px;
+      }
+
+      .facility-card img {
+        height: 200px;
+      }
+
+      .leader-img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">PearlDental<span style="color:rgb(245, 239, 239);">College</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage1' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blogs' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'career' %}">Career</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- About -->
+<section class="py-5 mt-5" style="background-color: var(--light-bg);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title text-primary">About Pearl Dental College</h2>
+      <p class="text-muted mx-auto" style="max-width: 700px;">
+        Pearl Dental College is dedicated to shaping future smiles through academic excellence, advanced clinical training, and compassionate care.
+      </p>
+    </div>
+
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="https://cdn-615d4a61c1ac18c62469ad9b.closte.com/wp-content/uploads/malabar-dental-college-edappal-scaled.jpg" class="img-fluid shadow" alt="Dental College Campus">
+      </div>
+      <div class="col-md-6">
+        <div class="info-box mb-4">
+          <h4 class="fw-bold text-primary mb-3">Our Mission</h4>
+          <p>To provide world-class dental education and patient care that empower students to become leaders in oral healthcare, research, and community service.</p>
+        </div>
+        <div class="info-box">
+          <h4 class="fw-bold text-primary mb-3">Our Vision</h4>
+          <p>To be recognized globally as a center of excellence in dental science and innovation, promoting healthy smiles and brighter futures for all.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Accreditations -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title text-primary">Accreditations & Recognitions</h2>
+    <p class="text-muted mb-5">Recognized by leading councils and organizations for excellence in education and healthcare.</p>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="info-box h-100">
+          <i class="fas fa-certificate fa-2x text-primary mb-2"></i>
+          <h6 class="fw-bold">Dental Council of India</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-box h-100">
+          <i class="fas fa-university fa-2x text-primary mb-2"></i>
+          <h6 class="fw-bold">Affiliated University</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-box h-100">
+          <i class="fas fa-trophy fa-2x text-primary mb-2"></i>
+          <h6 class="fw-bold">National Award 2022</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-box h-100">
+          <i class="fas fa-globe fa-2x text-primary mb-2"></i>
+          <h6 class="fw-bold">International Collaborations</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title text-primary">Why Choose Us</h2>
+    <p class="text-muted mx-auto mb-5" style="max-width: 700px;">We are committed to excellence in education, research, and patient-centered care.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-box">
+          <i class="fas fa-tooth fa-3x text-primary mb-3"></i>
+          <h5>Modern Dental Labs</h5>
+          <p class="text-muted">Equipped with the latest technology for hands-on learning and clinical experience.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-box">
+          <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+          <h5>Experienced Faculty</h5>
+          <p class="text-muted">Our faculty includes renowned specialists passionate about mentoring the next generation of dentists.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-box">
+          <i class="fas fa-hand-holding-medical fa-3x text-primary mb-3"></i>
+          <h5>Community Outreach</h5>
+          <p class="text-muted">We actively organize dental camps and awareness programs to serve society.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Departments -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title text-primary">Our Departments</h2>
+    <p class="text-muted mb-5">Comprehensive training across all dental disciplines.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-box h-100">
+          <i class="fas fa-teeth-open fa-2x text-primary mb-3"></i>
+          <h5 class="fw-bold">Oral & Maxillofacial Surgery</h5>
+          <p class="text-muted">Advanced surgical training for treating facial trauma and oral diseases.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-box h-100">
+          <i class="fas fa-tooth fa-2x text-primary mb-3"></i>
+          <h5 class="fw-bold">Prosthodontics</h5>
+          <p class="text-muted">Restoring smiles through crowns, bridges, and implants.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-box h-100">
+          <i class="fas fa-child fa-2x text-primary mb-3"></i>
+          <h5 class="fw-bold">Pediatric Dentistry</h5>
+          <p class="text-muted">Comprehensive oral care for children and young adults.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title text-primary">Our Leadership</h2>
+    <p class="text-muted mb-5">Meet the visionaries guiding Pearl Dental College toward excellence.</p>
+    <div class="row justify-content-center g-4">
+      <div class="col-md-4 col-sm-6">
+        <img src="https://www.shutterstock.com/image-photo/profile-photo-attractive-family-doc-600nw-1724693776.jpg" class="leader-img mb-3" alt="Principal">
+        <h5 class="fw-bold">Dr. Priya Nair</h5>
+        <p class="text-muted mb-0">Principal & Dean</p>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <img src="https://st.depositphotos.com/1743476/1266/i/950/depositphotos_12660354-stock-photo-smiling-doctor-at-work.jpg" class="leader-img mb-3" alt="Vice Principal">
+        <h5 class="fw-bold">Dr. Rahul Mehta</h5>
+        <p class="text-muted mb-0">Vice Principal & HOD, Prosthodontics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Campus -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title text-primary">Campus & Facilities</h2>
+    <p class="text-muted mb-5">Designed for learning, innovation, and well-being.</p>
+    <div class="row g-4">
+      <div class="col-md-4 col-sm-6">
+        <div class="facility-card">
+          <img src="https://mdcrc.edu.in/upload/mdc_pics/mdc1.jpg" alt="Campus Building">
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="facility-card">
+          <img src="https://educareinstitute.in/wp-content/uploads/2023/01/libr-sub-1-1024x640.jpg" alt="Library">
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="facility-card">
+          <img src="https://content.jdmagicbox.com/comp/malappuram/n2/9999px483.x483.101012204427.y7n2/catalogue/malabar-dental-clinic-chemmad-malappuram-dentists-jzhytpqiux.jpg" alt="Dental Lab">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Footer -->
+<footer>
+
+    <!-- Divider -->
+    <!-- <hr class="border-light mt-4 mb-3"> -->
+
+    <!-- Bottom Bar -->
+    <div class="text-center small">
+      <p class="mb-0">&copy; <span id="currentYear"></span> Pearl Dental College. All Rights Reserved.</p>
+      <p class="mb-0">Designed with ❤️ by the Web Development Team.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Auto Year Script -->
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const carousel = new bootstrap.Carousel('#heroCarousel', { interval: 4000, ride: 'carousel' });
+</script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental College | Shaping Future Smiles</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+  :root {
+      --primary: #1E4E8C; /* Medium blue */
+      --light-bg: #f8f9fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d1e3ff !important;
+    }
+
+
+
+.carousel-image {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9);
+}
+
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btn-outline-light:hover {
+  background-color: #2B6CB0;
+  color: #fff;
+  border-color: #2B6CB0;
+}
+
+@media (max-width: 768px) {
+  .carousel-image {
+    height: 70vh;
+  }
+  .carousel-caption h1 {
+    font-size: 1.8rem;
+  }
+  .carousel-caption p {
+    font-size: 1rem;
+  }
+}
+
+/* Sections */
+section {
+  padding: 90px 0;
+}
+h2.section-title {
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* About */
+.about img {
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Courses */
+.course-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.course-card i {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.mentor-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.mentor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(43,108,176,0.3);
+}
+.mentor-card img {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  height: 250px;
+  width: 100%;
+  object-fit: contain; /* changed from cover */
+  background-color: #f8f9fa; /* adds a clean background if image has transparent space */
+  padding: 5px; /* small breathing space */
+}
+
+@media (max-width: 768px) {
+  .mentor-card img {
+    height: 220px;
+  }
+  .mentor-card {
+    width: 100%;
+    margin: 0 auto;
+  }
+  .carousel .row {
+    margin: 0;
+  }
+  body {
+    overflow-x: hidden;
+  }
+}
+
+
+
+#alumni {
+  background-color: #f8f9fa;
+}
+#alumni .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 15px;
+}
+#alumni .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 15px rgba(30, 78, 140, 0.3);
+}
+#alumni img {
+  border: 3px solid #1E4E8C;
+  object-fit: cover;
+}
+
+
+/* Gallery */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  /* Force same height for all images */
+  .gallery-item img {
+    width: 100%;
+    height: 250px; /* you can adjust this (e.g., 300px for bigger images) */
+    object-fit: cover;
+    transition: transform 0.4s ease, box-shadow 0.3s ease;
+  }
+
+  /* Hover effect */
+  .gallery-item:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Mobile adjustment */
+  @media (max-width: 768px) {
+    .gallery-item img {
+      height: 200px;
+    }
+  }
+
+
+ /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1E4E8C, #2563EB);
+      color: white;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+
+/* --- Mobile Responsiveness Fix --- */
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+
+
+img, iframe, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fix Bootstrap padding causing scroll on small screens */
+[class*="col-"] {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* Ensure card and shadow boxes stay within viewport */
+.card, .course-card, .mentor-card {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Prevent unwanted margins in small devices */
+@media (max-width: 768px) {
+  .container, .row {
+    margin: 0;
+    padding: 0 10px;
+  }
+  section {
+    padding: 60px 10px;
+  }
+}
+
+    
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">PearlDental<span style="color:rgb(245, 239, 239);">College</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'loginpage1' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blogs' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'career' %}">Career</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="carousel-image" style="background-image: url('https://cdn-615d4a61c1ac18c62469ad9b.closte.com/wp-content/uploads/malabar-dental-college-edappal-2048x1152.jpg');"></div>
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+        <h1 class="display-5 fw-bold text-white animate__animated animate__fadeInDown">
+            WELCOME TO PEARL DENTAL COLLEGE
+        </h1>
+       
+        <div class="mt-3 d-flex flex-wrap justify-content-center gap-3">
+          <a href="{% url 'loginpage1' %}" class="btn btn-outline-light px-4 py-2 rounded-pill fw-semibold">
+            <i class="bi bi-bell"></i> LOGIN
+          </a>
+          <a href="{% url 'aboutus' %}" class="btn btn-light text-primary px-4 py-2 rounded-pill fw-semibold">
+            <i class="bi bi-megaphone"></i> ABOUT US
+          </a>
+          <a href="{% url 'news' %}" class="btn btn-outline-light px-4 py-2 rounded-pill fw-semibold">
+            <i class="bi bi-envelope"></i> NEWS UPDATES
+          </a>
+          <a href="{% url 'blogs' %}" class="btn btn-primary px-4 py-2 rounded-pill fw-semibold" style="background-color:#2B6CB0;">
+            <i class="bi bi-send"></i> BLOGS
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+  <div class="carousel-image" style="background-image:  url('https://prepdoctors.com/wp-content/uploads/2023/11/firstblog-1024x683.webp');"></div>
+  <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+    <h1 class="display-5 fw-bold text-white animate__animated animate__fadeInDown">Academic Excellence & Innovation</h1>
+    <p class="lead text-light animate__animated animate__fadeInUp">
+      Our Dental College is dedicated to advancing oral health education through a rigorous academic curriculum, state-of-the-art laboratories, and a commitment to research and clinical excellence. We nurture future dental professionals to serve with knowledge, skill, and compassion.
+    </p>
+  </div>
+</div>
+
+
+   <!-- Slide 3 -->
+<div class="carousel-item">
+  <div class="carousel-image" style="background-image: url('https://media.oralhealthgroup.com/uploads/2024/07/iStock-1990046676-e1722007715349.jpg');"></div>
+  <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+    <h1 class="display-5 fw-bold text-white animate__animated animate__fadeInDown">Shaping the Future of Dental Education</h1>
+    <p class="lead text-light animate__animated animate__fadeInUp">Empowering students with knowledge, skill, and compassion.</p>
+  </div>
+</div>
+
+  </div>
+
+  <!-- Carousel Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+
+
+<!-- About -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <img src="https://www.edufever.com/wp-content/uploads/2022/05/Malabar-Dental-College-Edappal-College.webp" class="img-fluid" alt="Dental College Campus">
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <h2 class="section-title text-start">About Our College</h2>
+        <p>Our Dental College offers world-class education in dental science and oral healthcare. We combine theoretical excellence with real-world training in our advanced hospital facility.</p>
+        <p>Our programs prepare students to lead with innovation, ethics, and a passion for improving oral health in communities worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+  <div class="container">
+    <h2 class="section-title">Courses We Offer</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="course-card">
+          <i class="fas fa-tooth"></i>
+          <h5>Bachelor of Dental Surgery (BDS)</h5>
+          <p>Comprehensive training in oral sciences and clinical dentistry.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
+        <div class="course-card">
+          <i class="fas fa-user-md"></i>
+          <h5>Master of Dental Surgery (MDS)</h5>
+          <p>Advanced specialization in orthodontics, prosthodontics, and oral surgery.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="course-card">
+          <i class="fas fa-microscope"></i>
+          <h5>Research Programs</h5>
+          <p>Explore dental innovation through guided clinical research projects.</p>
+        </div>
+      </div>
+
+      <!-- Additional Courses -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="450">
+        <div class="course-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h5>Diploma in Dental Hygienist</h5>
+          <p>Focused on preventive oral care, hygiene practices, and community health awareness.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="600">
+        <div class="course-card">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h5>Continuing Dental Education (CDE)</h5>
+          <p>Short-term skill enhancement programs for practicing dental professionals.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="750">
+        <div class="course-card">
+          <i class="fas fa-heartbeat"></i>
+          <h5>Dental Technician Course</h5>
+          <p>Hands-on training in dental lab procedures, prosthetics, and material sciences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Mentors Carousel -->
+<section id="mentors" style="background:#f7fbff;">
+  <div class="container-fluid py-5">
+    <h2 class="section-title text-center mb-5">Meet Our Mentors</h2>
+
+    <div id="mentorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row justify-content-center g-4 px-3">
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://thumbs.dreamstime.com/b/smiling-medical-doctor-woman-stethoscope-isolated-over-white-background-35552912.jpg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Priya Nair</h5>
+                  <p>Head of Orthodontics</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://img.freepik.com/free-photo/doctor-smiling-with-stethoscope_1154-36.jpg?semt=ais_hybrid&w=740&q=80" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Arjun Mehta</h5>
+                  <p>Professor of Oral Surgery</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://images.pexels.com/photos/5214995/pexels-photo-5214995.jpeg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Sneha Reddy</h5>
+                  <p>Dean of Clinical Training</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://www.shutterstock.com/image-photo/portrait-handsome-male-doctor-stethoscope-600nw-2480850611.jpg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Karan Shah</h5>
+                  <p>Research Director</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row justify-content-center g-4 px-3">
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRHmJIKRWXRfbocagXraadX51vUm45gZqcRSCBR1zQHgfewOlrOuTBYaAX4nN_KpRo5ww&usqp=CAU" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Rajesh Kumar</h5>
+                  <p>Implantology Specialist</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://shantimukand.com/images/doctor-single.jpg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Meenakshi Pillai</h5>
+                  <p>Endodontics Consultant</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://t4.ftcdn.net/jpg/01/36/18/77/360_F_136187711_qeBMOwkPdTg1dCN8e5TR1AmduXDz60Xn.jpg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Naveen Joseph</h5>
+                  <p>Community Dentistry Expert</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+              <div class="mentor-card text-center">
+                <img src="https://img.freepik.com/free-photo/female-doctor-hospital-with-stethoscope_23-2148827774.jpg" class="img-fluid" alt="">
+                <div class="p-3">
+                  <h5>Dr. Ananya Das</h5>
+                  <p>Pediatric Dental Specialist</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Alumni Section -->
+<section id="alumni" class="py-5">
+  <div class="container">
+    <h2 class="section-title">Meet Our Alumni</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Alumni Card 1 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm text-center p-3 h-100">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle mx-auto mb-3" alt="Graduate 1" width="100" height="100">
+          <h5 class="fw-bold text-primary mb-1">Dr. Ananya Menon</h5>
+          <p class="mb-0 text-muted">BDS (Batch 2020)</p>
+        </div>
+      </div>
+
+      <!-- Alumni Card 2 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm text-center p-3 h-100">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle mx-auto mb-3" alt="Graduate 2" width="100" height="100">
+          <h5 class="fw-bold text-primary mb-1">Dr. Rahul Nair</h5>
+          <p class="mb-0 text-muted">MDS – Orthodontics (Batch 2021)</p>
+        </div>
+      </div>
+
+      <!-- Alumni Card 3 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm text-center p-3 h-100">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle mx-auto mb-3" alt="Graduate 3" width="100" height="100">
+          <h5 class="fw-bold text-primary mb-1">Dr. Meera Thomas</h5>
+          <p class="mb-0 text-muted">MDS – Prosthodontics (Batch 2022)</p>
+        </div>
+      </div>
+
+      <!-- Alumni Card 4 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm text-center p-3 h-100">
+          <img src="https://randomuser.me/api/portraits/men/56.jpg" class="rounded-circle mx-auto mb-3" alt="Graduate 4" width="100" height="100">
+          <h5 class="fw-bold text-primary mb-1">Dr. Arjun Pillai</h5>
+          <p class="mb-0 text-muted">Research Program (Batch 2023)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Gallery -->
+<section id="gallery" class="gallery py-5" style="background-color: #f9fbff;">
+  <div class="container">
+    <h2 class="section-title text-center mb-5 fw-bold" style="color: #1E4E8C">Campus Gallery</h2>
+    <div class="row g-3">
+
+      <div class="col-md-4 col-sm-6">
+        <div class="gallery-item">
+          <img src="https://mdcrc.edu.in/upload/events_main.jpg" class="img-fluid rounded shadow-sm" alt="Campus 1">
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="gallery-item">
+          <img src="https://app.conext.in/media/Gallery/Mdcrc/1000053887.jpeg" class="img-fluid rounded shadow-sm" alt="Campus 2">
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="gallery-item">
+          <img src="https://image-static.collegedunia.com/public/reviewPhotos/937437/1f8cd497-8034-457f-b818-7d6a888cf57f-1_all_3870.jpg" class="img-fluid rounded shadow-sm" alt="Campus 3">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Vision -->
+
+<section id="vision" style="background:#f9fbff;">
+  <div class="container text-center">
+    <h2 class="section-title">Our Vision & Mission</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-5 mb-4" data-aos="fade-right">
+        <h5 class="fw-bold text-primary">Vision</h5>
+        <p>To be a center of excellence in dental education, research, and community service, shaping professionals dedicated to advancing oral health globally.</p>
+      </div>
+      <div class="col-md-5" data-aos="fade-left">
+        <h5 class="fw-bold text-primary">Mission</h5>
+        <p>To provide world-class education in dental sciences, foster innovation, uphold ethics, and promote compassionate patient care for healthier communities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- choose -->
+
+<section id="whyus">
+  <div class="container text-center">
+    <h2 class="section-title">Why Choose Our Dental College?</h2>
+    <div class="row g-4">
+      <div class="col-md-3" data-aos="zoom-in">
+        <i class="fas fa-user-graduate fa-2x text-primary mb-2"></i>
+        <h6>Experienced Faculty</h6>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <i class="fas fa-flask fa-2x text-primary mb-2"></i>
+        <h6>Research-Oriented Learning</h6>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <i class="fas fa-hand-holding-heart fa-2x text-primary mb-2"></i>
+        <h6>Community Outreach Programs</h6>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <i class="fas fa-globe fa-2x text-primary mb-2"></i>
+        <h6>Global Opportunities</h6>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="enquiry" style="background:#eef5ff;">
+  <div class="container text-center">
+    <h2 class="section-title">Quick Enquiry</h2>
+    <form class="row g-3 justify-content-center">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Your Name" required>
+      </div>
+      <div class="col-md-4">
+        <input type="email" class="form-control" placeholder="Your Email" required>
+      </div>
+      <div class="col-md-8">
+        <textarea class="form-control" rows="3" placeholder="Your Message"></textarea>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary px-4 py-2 rounded-pill">Submit</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="text-white pt-5 pb-3" style="background: linear-gradient(135deg, #1E3A8A, #2563EB);">
+  <div class="container">
+    <div class="row gy-4">
+      
+      <!-- College Info -->
+      <div class="col-md-4">
+        <h4 class="fw-bold">Pearl Dental College</h4>
+        <p class="small mb-3">
+         Medical College,Thrissur<br>
+          Affiliated to Kerala University of Health Sciences (KUHS)
+        </p>
+        <p class="small mb-1"><i class="fas fa-phone me-2"></i> +91 62388 82192</p>
+        <p class="small"><i class="fas fa-envelope me-2"></i> info@pearldental.ac.in</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#about" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>About Us</a></li>
+          <li><a href="#courses" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>Courses</a></li>
+          <li><a href="#facilities" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>Facilities</a></li>
+          <li><a href="#blogs" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>Blogs</a></li>
+          <li><a href="#testimoinals" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>Testimonials</a></li>
+          <li><a href="#careers" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>Careers</a></li>
+          
+          <li><a href="#news" class="text-white text-decoration-none d-block mb-2"><i class="fas fa-angle-right me-2"></i>News & Events</a></li>
+          
+          <li><a href="#contact" class="text-white text-decoration-none d-block"><i class="fas fa-angle-right me-2"></i>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Map + Socials -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">Find Us</h5>
+        <div class="ratio ratio-16x9 rounded shadow-sm mb-3">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.157741403874!2d76.2192!3d10.5276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7ee0c83b22a05%3A0x5f74e0b9e0c0d75d!2sGovernment%20Dental%20College%2C%20Thrissur!5e0!3m2!1sen!2sin!4v1705345658754!5m2!1sen!2sin" 
+            style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+        <div>
+          <a href="#" class="text-white me-3 fs-5"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-3 fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-3 fs-5"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-light mt-4 mb-3">
+
+    <!-- Bottom Bar -->
+    <div class="text-center small">
+      <p class="mb-0">&copy; <span id="currentYear"></span> Pearl Dental College. All Rights Reserved.</p>
+      <p class="mb-0">Designed with ❤️ by the Web Development Team.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Auto Year Script -->
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+  const carousel = new bootstrap.Carousel('#heroCarousel', { interval: 4000, ride: 'carousel' });
+</script>
+</body>
+</html>

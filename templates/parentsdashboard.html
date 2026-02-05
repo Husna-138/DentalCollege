@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+
+
+.sidebar {
+ 
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+
+ .welcome-section {
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    overflow: hidden;
+  }
+
+  .welcome-section .highlight {
+    color: #FCD34D;
+  }
+
+  .animated-img {
+    max-width: 250px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0 !important;
+      padding-top: 160px !important;
+    }
+    .animated-img {
+      max-width: 180px;
+      margin: auto;
+      display: block;
+    }
+  }
+
+  </style>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary ms-3" href="#">DentalCollege</a>
+
+    <!-- Toggle button for mobile sidebar (mobile only) -->
+    <button class="toggle-btn d-lg-none ms-3 me-3" id="toggleSidebar" style="font-size:1.2rem; padding:0.4rem 0.6rem;">
+      <i class="fas fa-bars"></i>
+    </button>
+    <!-- Right side icons (always visible) -->
+    <div class="d-flex align-items-center ms-auto position-relative" style="gap: 1rem;">
+      <!-- Notification Bell -->
+      <div class="nav-item dropdown position-relative">
+        <a href="#" id="navbarNotificationDropdown" class="nav-link position-relative" style="font-size:1.2rem;">
+          <i class="fas fa-bell"></i>
+          <span id="navbarNotificationCount" class="badge bg-danger rounded-pill position-absolute" 
+                style="top:0; right:0; font-size:0.7rem;">3</span>
+        </a>
+    
+    <!-- Notification Panel -->
+    <ul class="list-group position-absolute bg-white shadow p-2" 
+        id="navbarNotificationList" 
+        style="display:none; top:40px; right:0; width: 300px; max-height: 400px; overflow-y:auto; z-index:2000; border-radius:8px;">
+      <!-- Dummy notifications -->
+    </ul>
+  </div>
+
+
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'parentsdashboard' %}"><i class="fas fa-home me-2"></i>Parents Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'parents_academicrecords' %}"><i class="fas fa-graduation-cap me-2"></i>Academic Records</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'parents_feesandpayment' %}"><i class="fa-solid fa-credit-card me-2"></i>Fee / Payment</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'parents_doubtdesk' %}"><i class="fas fa-comments me-2"></i>Doubt Desk</a>
+      </li>
+      
+      
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>   
+</div>
+
+<!-- Main Content -->
+<div class="main-content" style="margin-left:220px; padding: 100px 20px 40px 20px;">
+  <!-- Welcome Section -->
+  <section class="welcome-section rounded-4 shadow-lg p-4 p-md-5 text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text -->
+        <div class="col-md-7 mb-4 mb-md-0">
+          <h2 class="fw-bold">Welcome, <span class="highlight">Parents Dashboard!</span></h2>
+          <p class="mb-3">Here you can view your child’s progress, upload documents, check assignments, and stay updated with college notifications.</p>
+          <a href="#" class="btn btn-warning fw-bold text-dark px-4 py-2">
+            <i class="fas fa-book-reader me-2"></i> View Dashboard
+          </a>
+        </div>
+        <!-- Image / Illustration -->
+        
+      </div>
+    </div>
+  </section>
+</div>
+  
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+<script>
+  const navbarNotificationLink = document.getElementById('navbarNotificationDropdown');
+  const navbarNotificationList = document.getElementById('navbarNotificationList');
+  const navbarNotificationCount = document.getElementById('navbarNotificationCount');
+
+  // Toggle dropdown on click
+  navbarNotificationLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    navbarNotificationList.style.display = navbarNotificationList.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Function to add a notification
+  function addNavbarNotification(message) {
+    const li = document.createElement('li');
+    li.classList.add('list-group-item', 'border-bottom');
+    li.innerHTML = `<div class="fw-semibold">New Update</div>
+                    <small class="text-muted">${message}</small>`;
+    navbarNotificationList.prepend(li);
+  }
+
+  // Example dummy notifications
+  addNavbarNotification("Exam for 2nd Year scheduled on Nov 15, 2025. Prepare well and good luck!");
+  addNavbarNotification("Student leave request approved for John Doe.");
+  addNavbarNotification("New course materials uploaded for 3rd Year students.");
+
+  // Close notification panel when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!navbarNotificationLink.contains(e.target) && !navbarNotificationList.contains(e.target)) {
+      navbarNotificationList.style.display = 'none';
+    }
+  });
+</script>
+
+  
+</body>
+</html>
+

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.waste-card {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #d7e3fc;
+}
+
+.table img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.table thead th {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .table img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.sidebar {
+  
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+    
+    <div class="container">
+      
+      <a class="navbar-brand fw-bold text-primary ms-3" href="#" >DentalCollege</a>
+
+      <!-- Toggle button -->
+      <button class="toggle-btn d-lg-none me-3" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'admindashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'view_records' %}"><i class="fas fa-address-book me-2"></i>View Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_record' %}"><i class="fas fa-history me-2"></i>Student Record </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'ragging_report' %}"><i class="fa-solid fa-triangle-exclamation me-2"></i>Report Ragging / Misconduct </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hodproffessor_record' %}"><i class="fas fa-user-tie me-2"></i>HOD & Professor</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'college_record' %}"><i class="fas fa-university me-2"></i>College Record</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'promote' %}"><i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Promote</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'course' %}"><i class="fas fa-book me-2"></i>Course</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'exam_details' %}"><i class="fas fa-file-alt me-2"></i>Exam Details </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'performer' %}"><i class="fas fa-user-graduate me-2"></i>Performer</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'certification' %}"><i class="fas fa-certificate me-2"></i>Certification</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'experience_certificate' %}"><i class="fas fa-briefcase me-2"></i>Experience Certificate</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'blacklist' %}"><i class="fas fa-ban me-2"></i>Blacklist</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_update' %}"><i class="fas fa-user-edit me-2"></i>Update Student</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'notice_board' %}"><i class="fas fa-bullhorn me-2"></i>Notice Board</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'lab_equipment' %}"><i class="fas fa-microscope me-2"></i>Lab Equipment</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'wastemanagement_report' %}"><i class="fas fa-recycle me-2"></i>Waste Management</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'events' %}"><i class="fas fa-bullhorn me-2"></i>Events</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_dutyallocation' %}"><i class="fas fa-tasks me-2"></i>Duty Allocation</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_leaveapproval' %}"><i class="fas fa-clipboard-list"></i>Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'fees_fine' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees & Fine</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_salaryhistory' %}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Salary History</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'event_approval' %}"><i class="fas fa-calendar-check me-2"></i>Event Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hiring_staff' %}"><i class="fa-solid fa-user-plus me-2"></i>Hire Staff</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staffandstudents_instructions' %}"><i class="fas fa-clipboard-check me-2"></i>Guidelines</a>
+      </li>
+         <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+   
+    </ul>
+    
+  </div>
+
+<div class="main-content" style=" margin-top:150px; padding:20px;">
+  <div class="container">
+
+    <div class="waste-card shadow p-4 rounded" style="background:#ffffff;">
+      <h3 class="text-center fw-bold mb-4" style="color:#1E3A8A;">Waste & Damage Management Report</h3>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center">
+          <thead class="table-primary">
+            <tr>
+              <th>#</th>
+              <th>Location / Area</th>
+              <th>Issue Type</th>
+              <th>Description</th>
+              <th>Photo</th>
+              <th>Date Reported</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <td>1</td>
+              <td>Dental Lab - Sterilization Room</td>
+              <td><span class="badge bg-danger">Waste Overflow</span></td>
+              <td>Biomedical waste bin filled beyond limit. Needs disposal.</td>
+              <td>
+                <img src="data:image/jpeg;base64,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" class="img-thumbnail" style="border-radius:6px;">
+              </td>
+              <td>05 Nov 2025</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>X-Ray Room</td>
+              <td><span class="badge bg-warning text-dark">Equipment Damage</span></td>
+              <td>Protective lead apron torn. Requires replacement.</td>
+              <td>
+                <img src="https://media.istockphoto.com/id/1022715774/photo/medical-hazardous-laboratory-waste.jpg?s=612x612&w=0&k=20&c=jOxQCOZszeRpoGi6mPjKzHog_Bm49PTToeki0cH2UBQ=" class="img-thumbnail" style="border-radius:6px;">
+              </td>
+              <td>06 Nov 2025</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>Pre-Clinical Lab</td>
+              <td><span class="badge bg-danger">Unclean Waste</span></td>
+              <td>Disposal container not cleaned for 2 days.</td>
+              <td>
+                <img src="https://media.istockphoto.com/id/960496676/photo/danger-laboratory-chemical-and-medical-waste-plastic-waste-and-ecology.jpg?s=612x612&w=0&k=20&c=Ktqp99JsqURWLSLKCHDGLp5f7PSR7oz2E5BMZFaj2d4=" class="img-thumbnail" style="border-radius:6px;">
+              </td>
+              <td>06 Nov 2025</td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>Oral Surgery Lab</td>
+              <td><span class="badge bg-warning text-dark">Broken Equipment</span></td>
+              <td>Surgery tray handle broken, needs repair.</td>
+              <td>
+                <img src="https://s.yimg.com/ny/api/res/1.2/T8_bupt7yhpRBMGeIl5JmQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xNjAw/https://media.zenfs.com/en/accesswire.ca/a48c9ef1289ef63805f238f0eb46d51a" class="img-thumbnail" style="border-radius:6px;">
+              </td>
+              <td>07 Nov 2025</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<br><br>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+
+
+
+  
+</body>
+</html>
+

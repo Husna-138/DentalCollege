@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .sidebar {
+  height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #1E3A8A, #2563EB); /* Updated */
+  padding-top: 1rem;
+  width: 220px;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+  transform: translateX(0);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15); /* Soft hover */
+  border-radius: 4px;
+}
+ 
+.navbar-brand {
+  color: #1E3A8A !important;
+}
+
+#toggleSidebar {
+  border-color: #1E3A8A;
+  color: #1E3A8A;
+}
+#toggleSidebar:hover {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Modern Rounded Toggle Button */
+.toggle-btn {
+  background:#2563EB;
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #1E3A8A; /* Darker hover */
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+.section-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    .table thead {
+      background: #2563EB;
+      color: #fff;
+    }
+    .table tbody tr:hover {
+      background: rgba(37, 99, 235, 0.1);
+    }
+    .btn-declare {
+      background: #16A34A;
+      color: #fff;
+      border-radius: 8px;
+    }
+    .btn-declare:hover {
+      background: #15803d;
+    }
+    @media (max-width: 768px){
+      .table-responsive { overflow-x: auto; }
+    }
+
+
+  .sidebar {
+ 
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+
+body {
+  overflow-y: auto !important;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow fixed-top">
+    
+    <div class="container">
+      
+      <a class="navbar-brand fw-bold text-primary ms-3" href="#" >DentalCollege</a>
+
+      <!-- Toggle button -->
+      <button class="toggle-btn d-lg-none me-3" id="toggleSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav nav-pills flex-column px-3">
+      
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'admindashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'view_records' %}"><i class="fas fa-address-book me-2"></i>View Records</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_record' %}"><i class="fas fa-history me-2"></i>Student Record </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'ragging_report' %}"><i class="fa-solid fa-triangle-exclamation me-2"></i>Report Ragging / Misconduct </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hodproffessor_record' %}"><i class="fas fa-user-tie me-2"></i>HOD & Professor</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'college_record' %}"><i class="fas fa-university me-2"></i>College Record</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'promote' %}"><i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Promote</a>
+      </li>
+     <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'course' %}"><i class="fas fa-book me-2"></i>Course</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'exam_details' %}"><i class="fas fa-file-alt me-2"></i>Exam Details </a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'performer' %}"><i class="fas fa-user-graduate me-2"></i>Performer</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'certification' %}"><i class="fas fa-certificate me-2"></i>Certification</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'experience_certificate' %}"><i class="fas fa-briefcase me-2"></i>Experience Certificate</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'blacklist' %}"><i class="fas fa-ban me-2"></i>Blacklist</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'student_update' %}"><i class="fas fa-user-edit me-2"></i>Update Student</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'notice_board' %}"><i class="fas fa-bullhorn me-2"></i>Notice Board</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'lab_equipment' %}"><i class="fas fa-microscope me-2"></i>Lab Equipment</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'wastemanagement_report' %}"><i class="fas fa-recycle me-2"></i>Waste Management</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'events' %}"><i class="fas fa-bullhorn me-2"></i>Events</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_dutyallocation' %}"><i class="fas fa-tasks me-2"></i>Duty Allocation</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_leaveapproval' %}"><i class="fas fa-clipboard-list"></i>Leave Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'fees_fine' %}"><i class="fas fa-file-invoice-dollar me-2"></i>Fees & Fine</a>
+      </li>
+       <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staff_salaryhistory' %}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Salary History</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'event_approval' %}"><i class="fas fa-calendar-check me-2"></i>Event Approval</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'hiring_staff' %}"><i class="fa-solid fa-user-plus me-2"></i>Hire Staff</a>
+      </li>
+      <li class="nav-item mb-3">
+        <a class="nav-link" href="{% url 'staffandstudents_instructions' %}"><i class="fas fa-clipboard-check me-2"></i>Guidelines</a>
+      </li>
+         
+       <a class="nav-link bg-danger text-white text-center  m-4"
+     href="{% url 'loginpage1' %}">
+    <i class="fas fa-sign-out-alt me-3"></i> Logout
+  </a>
+    </ul>
+    
+  </div>
+
+<div class="container" style="margin-top: 150px;">
+
+  <!-- Title -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">Top Student Performers & Professors</h2>
+    <p class="text-muted">View best academic performers for each year</p>
+  </div>
+
+  <!-- Year Selection -->
+  <div class="section-card">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Select Year</label>
+        <select id="yearSelect" class="form-select">
+          <option disabled selected>Select Year</option>
+          <option value="1st">1st Year</option>
+          <option value="2nd">2nd Year</option>
+          <option value="3rd">3rd Year</option>
+          <option value="4th">4th Year</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Performers Table -->
+  <div id="performersSection" class="section-card" style="display:none;">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>Professor</th>
+            <th>Average Marks</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="performersTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+
+  
+<br><br>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.getElementById("toggleSidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+  });
+</script>
+
+
+<script>
+  // Dummy Data for Students & Professors
+  const performersData = {
+    "1st": [
+      { student: "Rahul Kumar", professor: "Dr. Meera Joshi", marks: [85,78,80,88] },
+      { student: "Aditya Singh", professor: "Dr. Kiran Kumar", marks: [90,88,92,85] },
+      { student: "Mahesh Rao", professor: "Dr. Anjali Verma", marks: [88,90,85,86] },
+      { student: "Vijay Patel", professor: "Dr. Meera Joshi", marks: [95,92,90,89] },
+      { student: "Naveen Kumar", professor: "Dr. Kiran Kumar", marks: [82,85,88,90] },
+    ],
+    "2nd": [
+      { student: "Priya Sharma", professor: "Dr. Sahana Rao", marks: [92,95,90,91] },
+      { student: "Sneha Reddy", professor: "Dr. Anjali Verma", marks: [88,86,85,87] },
+      { student: "Zoya Khan", professor: "Dr. Meera Joshi", marks: [90,88,92,93] },
+      { student: "Megha Thakur", professor: "Dr. Kiran Kumar", marks: [85,87,88,86] },
+      { student: "Anu Varma", professor: "Dr. Sahana Rao", marks: [89,90,91,92] },
+    ],
+    "3rd": [
+      { student: "Arjun Patel", professor: "Dr. Anjali Verma", marks: [82,85,88,90] },
+      { student: "Ravi Das", professor: "Dr. Meera Joshi", marks: [88,87,90,92] },
+      { student: "Farhan Ahmed", professor: "Dr. Kiran Kumar", marks: [90,92,95,93] },
+      { student: "Lokesh Jain", professor: "Dr. Sahana Rao", marks: [85,87,86,88] },
+      { student: "Vinod Shetty", professor: "Dr. Anjali Verma", marks: [87,85,88,90] },
+    ],
+    "4th": [
+      { student: "Meera Joshi", professor: "Dr. Kiran Kumar", marks: [95,97,98,96] },
+      { student: "Anjali Verma", professor: "Dr. Sahana Rao", marks: [92,90,94,91] },
+      { student: "Kiran Kumar", professor: "Dr. Meera Joshi", marks: [88,89,90,92] },
+      { student: "Divya Nair", professor: "Dr. Anjali Verma", marks: [85,87,88,86] },
+      { student: "Sahana Rao", professor: "Dr. Kiran Kumar", marks: [90,91,92,93] },
+    ]
+  };
+
+  // Year Dropdown Change Event
+  document.getElementById("yearSelect").addEventListener("change", function(){
+    const year = this.value;
+    const tableBody = document.getElementById("performersTable");
+    tableBody.innerHTML = "";
+    
+    // Show Section
+    document.getElementById("performersSection").style.display = "block";
+
+    // Sort by average marks descending
+    const sorted = performersData[year].sort((a,b) => {
+      const avgA = a.marks.reduce((x,y)=>x+y,0)/a.marks.length;
+      const avgB = b.marks.reduce((x,y)=>x+y,0)/b.marks.length;
+      return avgB - avgA;
+    });
+
+    // Display Top 5
+    sorted.slice(0,5).forEach((p, index)=>{
+      const avgMarks = (p.marks.reduce((x,y)=>x+y,0)/p.marks.length).toFixed(2);
+      tableBody.innerHTML += `
+        <tr>
+          <td>${index+1}</td>
+          <td>${p.student}</td>
+          <td>${p.professor}</td>
+          <td>${avgMarks}</td>
+          <td><button class="btn btn-declare btn-sm"><i class="fas fa-check-circle me-1"></i>Declare</button></td>
+        </tr>
+      `;
+    });
+  });
+</script>
+
+  
+</body>
+</html>
+
